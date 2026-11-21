@@ -86,6 +86,11 @@
       { id: 'bargain', k: 'bargain', n: 1, t: 'Win legal leverage by bargaining', r: { funds: 350 } },
       { id: 'clues', k: 'stall', n: 4, t: 'Visit every stall', r: { funds: 400 } }
     ],
+    watch: [
+      { id: 'kill15', k: 'kill', n: 15, t: 'Stop fifteen enemies at the wall', r: { funds: 300 } },
+      { id: 'kill35', k: 'kill', n: 35, t: 'Stop thirty-five enemies at the wall', r: { funds: 600 } },
+      { id: 'friend', k: 'friend', n: 1, t: 'Let a messenger reach the wall alive', r: { crate: 'rifle' } }
+    ],
     ajo: [
       { id: 'search', k: 'clue', n: 5, t: 'Search five places', r: { funds: 300 } },
       { id: 'search2', k: 'clue', n: 9, t: 'Search nine places', r: { funds: 500 } }

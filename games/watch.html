@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120c14">
+<title>Night Watch - Awesome-Planet</title>
+<style>
+:root{--bg:#0d0a14;--ink:#f6ecdf;--lamp:#f2a93b;--red:#ff3b4d;--ok:#5fd18a;--mut:#b9afcf;--line:#4a3f8f}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;min-height:100%}
+body{background:radial-gradient(120% 70% at 50% -10%,#2a1f52,var(--bg) 62%);color:var(--ink);font:1.08rem/1.5 "Trebuchet MS",Verdana,system-ui,sans-serif;padding:0 0 4rem}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1rem;padding:.6rem 1rem;background:rgba(10,8,24,.94);border-bottom:2px solid var(--lamp)}
+h1{margin:0;font-size:1.25rem;color:var(--lamp)}#hud{font-size:1rem;color:var(--ink)}#hud b{color:var(--lamp)}
+main{max-width:48rem;margin:.8rem auto;padding:0 1rem}
+h2{margin:.2rem 0 .4rem;font-size:1.5rem;color:var(--lamp)}h2:focus{outline:0}
+#out{background:#181432;border-left:5px solid var(--lamp);padding:.8rem 1rem;border-radius:.5rem;min-height:3.6rem}
+.grp{margin:1rem 0 0;padding:0;border:0}.grp>h3{margin:0 0 .25rem;padding-bottom:.25rem;border-bottom:2px solid var(--line);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lamp)}
+.btn{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin:.4rem 0;padding:.7rem .9rem;min-height:52px;font:inherit;font-weight:700;color:var(--ink);background:#2b2358;border:2px solid var(--line);border-radius:.6rem;cursor:pointer;text-align:center;touch-action:manipulation}
+.btn:hover{background:#3a2f78}.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn.fire{background:var(--red);border-color:#ff8a96;color:#1b0508;font-size:1.25rem;min-height:64px}
+.btn.sel{background:var(--lamp);color:#111;border-color:#fff}.btn.ghost{background:transparent;border-style:dashed}.btn.big{background:var(--lamp);color:#111;border-color:var(--lamp);font-size:1.15rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.wp{flex-direction:column;align-items:flex-start;text-align:left;gap:.1rem}.wp small{font-weight:400;color:inherit;opacity:.85}
+.row{display:flex;flex-wrap:wrap;gap:.5rem}.row .btn{flex:1 1 6.2rem;width:auto;padding:.6rem .4rem}
+#field{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.8rem 0 0;transition:filter .1s}
+#field.shake{animation:shk .5s ease-out}@keyframes shk{20%{transform:translate(-8px,2px)}40%{transform:translate(7px,-2px)}60%{transform:translate(-4px,1px)}}
+.lane{position:relative;height:min(42vh,340px);min-height:230px;border:2px solid var(--line);border-radius:.6rem;background:linear-gradient(#150f2a,#2a1c3c);overflow:hidden}
+.lane.aim{border-color:var(--lamp);box-shadow:0 0 0 3px rgba(242,169,59,.45) inset}
+.lane .nm{position:absolute;top:.3rem;left:0;right:0;text-align:center;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.lane .wall{position:absolute;left:0;right:0;bottom:0;height:12%;background:repeating-linear-gradient(90deg,#5b3d3a 0 18px,#463030 18px 20px);border-top:3px solid #8a5a50}
+.lane .xh{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);font-size:1.4rem;opacity:.9}
+.en{position:absolute;left:50%;transform:translateX(-50%);font-size:2rem;line-height:1;transition:top .04s linear}
+.en.fr{filter:drop-shadow(0 0 6px #ffd400)}
+.en .hp{display:block;margin:0 auto;height:4px;background:var(--ok);border-radius:2px}
+.flash{animation:fl .18s}@keyframes fl{0%{background:#fff}100%{background:inherit}}
+.keys{color:var(--mut);font-size:.95rem}kbd{font:600 .85rem ui-monospace,monospace;background:#0c0918;border:1px solid #55477f;border-bottom-width:3px;border-radius:5px;padding:0 .35rem}
+#bar{height:10px;background:#2a2146;border-radius:5px;overflow:hidden;margin:.4rem 0}#bar i{display:block;height:100%;background:var(--ok);width:100%;transition:width .2s}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){#field.shake{animation:none}}
+</style></head><body>
+<header><h1>Night Watch</h1><span id="hud" aria-hidden="true"></span></header>
+<main id="main">
+<div id="out" role="status" aria-live="off"></div>
+
+<section id="setup">
+ <h2 id="sh" tabindex="-1">Night Watch: defend the wall in real time</h2>
+ <p>Enemies march at your three gates and you hear every one of them, in the left, middle or right of your headphones. Aim at the sound and shoot before it reaches the wall. A runner pitters fast, a raider thuds, an armoured brute clanks, a sapper hums and rises, and a messenger rings a bell. <b>Do not shoot the bell.</b> Shots and marches happen live: nothing waits for you.</p>
+ <section class="grp" aria-labelledby="g-w"><h3 id="g-w">Choose your weapon (keys 1 to 4)</h3><div id="wl"></div></section>
+ <section class="grp" aria-labelledby="g-o"><h3 id="g-o">Options</h3><div class="row">
+  <button type="button" class="btn" id="o-as" aria-pressed="true"></button>
+  <button type="button" class="btn" id="o-co" aria-pressed="true"></button></div></section>
+ <section class="grp" aria-labelledby="g-s"><h3 id="g-s">Start</h3>
+  <button type="button" class="btn big" id="start">Begin the night watch (Enter)</button>
+  <button type="button" class="btn ghost" id="s-menu">☰ Back to main menu (Esc)</button></section>
+ <p class="keys">In the game: <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> aim, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> aim at a gate, <kbd>Space</kbd> fires, <kbd>Z</kbd> <kbd>X</kbd> <kbd>C</kbd> aim and fire at West, North, River in one press, <kbd>R</kbd> reloads, <kbd>H</kbd> tells you where the enemies are, <kbd>P</kbd> pauses, <kbd>T</kbd> switches assisted mode, <kbd>Esc</kbd> returns to the menu.</p>
+</section>
+
+<section id="play" hidden>
+ <div id="bar" aria-hidden="true"><i id="barI"></i></div>
+ <div id="field" aria-hidden="true">
+  <div class="lane" id="l0"><span class="nm">West gate</span><span class="xh">🎯</span><div class="wall"></div></div>
+  <div class="lane" id="l1"><span class="nm">North wall</span><span class="xh">🎯</span><div class="wall"></div></div>
+  <div class="lane" id="l2"><span class="nm">River gate</span><span class="xh">🎯</span><div class="wall"></div></div>
+ </div>
+ <section class="grp" aria-labelledby="p1"><h3 id="p1">Shoot a gate now (aim and fire in one press)</h3><div class="row">
+  <button type="button" class="btn fire" data-q="0">Shoot West (Z)</button>
+  <button type="button" class="btn fire" data-q="1">Shoot North (X)</button>
+  <button type="button" class="btn fire" data-q="2">Shoot River (C)</button></div></section>
+ <section class="grp" aria-labelledby="p2"><h3 id="p2">Aim, then fire</h3><div class="row">
+  <button type="button" class="btn" data-a="0">Aim West (1)</button>
+  <button type="button" class="btn" data-a="1">Aim North (2)</button>
+  <button type="button" class="btn" data-a="2">Aim River (3)</button></div>
+  <button type="button" class="btn fire" id="b-fire">Fire at the aimed gate (Space)</button></section>
+ <section class="grp" aria-labelledby="p3"><h3 id="p3">Weapon and information</h3><div class="row">
+  <button type="button" class="btn" id="b-rel">Reload (R)</button>
+  <button type="button" class="btn" id="b-hear">Where are they? (H)</button></div></section>
+ <section class="grp" aria-labelledby="p4"><h3 id="p4">Game controls</h3><div class="row">
+  <button type="button" class="btn" id="b-pause">Pause (P)</button>
+  <button type="button" class="btn" id="b-as" aria-pressed="true"></button>
+  <button type="button" class="btn ghost" id="b-menu">☰ Main menu (Esc)</button></div></section>
+</section>
+
+<section id="over" hidden>
+ <h2 id="oh" tabindex="-1">Night over</h2>
+ <p id="osum"></p>
+ <section class="grp" aria-labelledby="g-ov"><h3 id="g-ov">What next</h3>
+  <button type="button" class="btn big" id="again">Play again (Enter)</button>
+  <button type="button" class="btn" id="change">Change weapon</button>
+  <button type="button" class="btn ghost" id="o-menu">☰ Back to main menu (Esc)</button></section>
+</section>
+</main>
+<script src="../js/loud.js"></script>
+<script src="../js/sfx.js"></script>
+<script src="../js/arsenal.js"></script>
+<script src="../js/ui.js"></script>
+<script src="../js/access.js"></script>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rnd=Math.random,ri=n=>Math.floor(rnd()*n);
+const LN=['West','North','River'],PAN=[-.85,0,.85],NOTE=[330,440,554];
+const WEAPONS=[
+ {id:'pistol',n:'Pistol',mag:8,gap:.34,dmg:1,rel:1.3,what:'8 shots, steady. Free.'},
+ {id:'rifle',n:'Rifle',mag:6,gap:.5,dmg:2,rel:1.6,what:'6 shots. Every hit counts double.'},
+ {id:'smg',n:'Submachine gun',mag:24,gap:.13,dmg:1,rel:1.8,what:'24 fast shots. Hold the fire key.'},
+ {id:'mg',n:'Machine gun',mag:60,gap:.085,dmg:1,rel:2.6,what:'60 rapid shots, then a long reload.'}];
+const TYPES={
+ runner:{n:'runner',hp:1,spd:.16,dmg:1,pts:10,em:'🏃'},
+ raider:{n:'raider',hp:2,spd:.095,dmg:2,pts:15,em:'⚔️'},
+ sapper:{n:'sapper',hp:1,spd:.075,dmg:3,pts:25,em:'💣'},
+ brute:{n:'armoured brute',hp:4,spd:.06,dmg:3,pts:40,em:'🛡️'},
+ friend:{n:'messenger',hp:1,spd:.09,dmg:0,pts:0,em:'🔔',friend:true}};
+const WAVES=6,WALL=10;
+
+/* ---------------- settings ---------------- */
+let ST={assist:1,call:1,weapon:0};try{Object.assign(ST,JSON.parse(localStorage.getItem('nw_set')||'{}'))}catch(e){}
+const saveSt=()=>{try{localStorage.setItem('nw_set',JSON.stringify(ST))}catch(e){}};
+
+/* ---------------- audio ---------------- */
+let AC=null,MS=null,NB=null;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();MS=AC.createDynamicsCompressor();const g=AC.createGain();g.gain.value=1;MS.connect(g);g.connect(AC.destination)}catch(e){return null}}
+ if(AC.state==='suspended')AC.resume();return AC}
+function nbuf(){if(!NB){NB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=rnd()*2-1}return NB}
+function outN(pan,v){const g=AC.createGain();g.gain.value=v;if(AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,pan||0));g.connect(p);p.connect(MS)}else g.connect(MS);return g}
+function nz(t,d,type,f0,f1,v,pan){if(!ac())return;const s=AC.createBufferSource();s.buffer=nbuf();const f=AC.createBiquadFilter();f.type=type;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+d);
+ const g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+Math.min(.008,d/4));g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(outN(pan,v));s.start(t,rnd());s.stop(t+d+.05)}
+function os(t,d,type,f0,f1,v,pan){if(!ac())return;const o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+d);
+ const g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(outN(pan,v));o.start(t);o.stop(t+d+.05)}
+const now=()=>AC?AC.currentTime:0;
+const SND={
+ shot(w){if(!ac())return;const t=now()+.005,big=w==='rifle'||w==='mg';
+  nz(t,big?.2:.1,'highpass',big?900:1500,300,.9,0);os(t,big?.16:.09,'sine',big?160:210,45,.9,0);
+  if(w==='pistol')nz(t+.02,.3,'lowpass',900,150,.12,0);if(w==='rifle')nz(t+.03,.6,'bandpass',1200,300,.16,0);if(w==='mg')os(t,.1,'square',110,60,.12,0)},
+ click(){if(!ac())return;const t=now()+.005;nz(t,.03,'highpass',2500,2000,.5,0);os(t,.03,'square',1800,1500,.08,0)},
+ reload(dur){if(!ac())return;const t=now()+.02;nz(t,.05,'highpass',2200,1800,.5,0);os(t+dur*.45,.06,'square',900,700,.12,0);nz(t+dur*.45,.05,'highpass',2000,1500,.5,0);nz(t+dur-.1,.08,'lowpass',1500,400,.7,0);os(t+dur-.1,.1,'sine',150,70,.5,0)},
+ aim(l,busy){if(!ac())return;const t=now()+.005;os(t,.09,'sine',NOTE[l],NOTE[l],.25,PAN[l]);if(busy)os(t+.1,.08,'sine',NOTE[l]*1.5,NOTE[l]*1.5,.2,PAN[l])},
+ hit(l,hv){if(!ac())return;const t=now()+.005;nz(t,.09,'bandpass',900,400,.6,PAN[l]);os(t,.1,'sine',hv?90:140,60,.5,PAN[l])},
+ miss(l){if(!ac())return;const t=now()+.04;nz(t,.35,'bandpass',3000,900,.3,PAN[l]);os(t+.12,.25,'sine',2200,1400,.07,PAN[l])},
+ die(l,type){if(!ac())return;const t=now()+.02,p=PAN[l];
+  if(type==='sapper'){nz(t,.5,'lowpass',1200,100,.9,p);os(t,.4,'sine',120,35,.7,p)}
+  else if(type==='brute'){nz(t,.25,'bandpass',1000,500,.7,p);os(t,.5,'sine',90,40,.7,p);os(t+.05,.4,'triangle',300,90,.3,p)}
+  else os(t,.3,'triangle',420,110,.4,p)},
+ breach(dmg){if(!ac())return;const t=now()+.01;nz(t,1.1,'lowpass',900,80,.9,0);os(t,.9,'sine',90,26,.9,0);if(dmg>=3)nz(t+.1,.6,'lowpass',600,70,.6,0)},
+ bad(){if(!ac())return;const t=now()+.01;os(t,.5,'triangle',311,300,.35,0);os(t,.5,'triangle',440,420,.3,0);os(t+.25,.6,'triangle',220,200,.3,0)},
+ good(){if(!ac())return;const t=now()+.01;[523,659,784].forEach((f,i)=>os(t+i*.11,.4,'sine',f,f,.28,0))},
+ horn(){if(!ac())return;const t=now()+.01;[[196,0],[262,.5],[330,1]].forEach(([f,d])=>{os(t+d,.5,'sawtooth',f,f,.12,0);os(t+d,.5,'square',f*1.5,f*1.5,.05,0)})},
+ win(){if(!ac())return;const t=now()+.01;[523,659,784,1047].forEach((f,i)=>{os(t+i*.18,.7,'sine',f,f,.3,0)})},
+ lose(){if(!ac())return;const t=now()+.01;nz(t,2,'lowpass',500,60,.8,0);[294,247,196,147].forEach((f,i)=>os(t+i*.3,.8,'triangle',f,f*.96,.3,0))},
+ thump(){if(!ac())return;const t=now()+.01;os(t,.2,'sine',70,45,.55,0)}
+};
+function step(e){ /* the sound of one enemy, once per beat; louder, faster and higher as it nears */
+ const d=Math.min(1,e.d),p=PAN[e.lane]+(rnd()-.5)*.08,v=.08+.8*d*d,t=now()+.005;
+ if(e.k==='runner'){os(t,.06,'triangle',520+380*d,420+300*d,v*.7,p);nz(t,.05,'highpass',2500,2000,v*.5,p)}
+ else if(e.k==='raider'){os(t,.14,'sine',120,70,v,p);nz(t,.1,'lowpass',500,200,v*.7,p);nz(t+.04,.05,'bandpass',3200,3000,v*.25,p)}
+ else if(e.k==='brute'){os(t,.3,'sine',72,38,v*1.1,p);nz(t+.02,.18,'bandpass',1000,600,v*.5,p);os(t+.02,.12,'square',200,160,v*.12,p)}
+ else if(e.k==='friend'){os(t,.55,'sine',880,880,v*.45,p);os(t,.45,'sine',1320,1320,v*.25,p)}
+ else if(e.k==='sapper'){nz(t,.05,'highpass',3500,3000,v*.5,p);os(t,.06,'sawtooth',900,500,v*.1,p)}}
+function intervalOf(e){const d=Math.min(1,e.d);
+ return e.k==='runner'?.34-.16*d:e.k==='raider'?.85-.5*d:e.k==='brute'?1.1-.55*d:e.k==='friend'?1.05:.55-.3*d}
+function humStart(e){if(!ac())return;const o=AC.createOscillator(),g=AC.createGain(),o2=AC.createOscillator();o.type='sawtooth';o2.type='sine';g.gain.value=0;
+ let p=null;if(AC.createStereoPanner){p=AC.createStereoPanner();p.pan.value=PAN[e.lane];g.connect(p);p.connect(MS)}else g.connect(MS);
+ const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1200;o.connect(lp);lp.connect(g);o2.connect(g);o.start();o2.start();e.hum={o,o2,g}}
+function humSet(e){if(!e.hum)return;const d=Math.min(1,e.d),t=AC.currentTime;e.hum.o.frequency.setTargetAtTime(90+260*d,t,.05);e.hum.o2.frequency.setTargetAtTime(180+520*d,t,.05);e.hum.g.gain.setTargetAtTime(.02+.2*d*d,t,.05)}
+function humStop(e){if(!e.hum)return;try{e.hum.g.gain.setTargetAtTime(0,AC.currentTime,.03);e.hum.o.stop(AC.currentTime+.2);e.hum.o2.stop(AC.currentTime+.2)}catch(x){}e.hum=null}
+
+/* ---------------- speech ---------------- */
+let lastSpeak=0;
+function setOut(t){$('#out').textContent=t}
+function doSpeak(t){
+ let mode='';try{mode=JSON.parse(localStorage.getItem('ed_settings')||'{}').mode}catch(e){}
+ if(mode==='sr'&&window.Access&&Access.live){Access.live(t);return}
+ try{if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=1.3;speechSynthesis.speak(u)}else if(window.Access&&Access.live)Access.live(t)}catch(e){}}
+function say(t){setOut(t);inSay=1;try{if(window.Access&&Access.say)Access.say(t);else doSpeak(t)}catch(e){}inSay=0}
+let inSay=0;
+function call(t){ /* short live callouts: rate limited so speech never piles up */
+ const n=performance.now();if(n-lastSpeak<650)return;lastSpeak=n;doSpeak(t)}
+
+/* ---------------- game state ---------------- */
+let G=null,timer=null,lastT=0,phase='setup';
+const W=()=>WEAPONS[ST.weapon];
+function hud(){if(!G)return;const w=W();$('#hud').innerHTML='Wave <b>'+Math.min(G.wave,WAVES)+'</b>/'+WAVES+' · Wall <b>'+G.wall+'</b> · '+(G.reload>0?'Reloading':'Ammo <b>'+G.ammo+'</b>')+' · Score <b>'+G.score+'</b>';
+ $('#barI').style.width=(G.wall*10)+'%';$('#barI').style.background=G.wall<=3?'var(--red)':'var(--ok)'}
+function newGame(){return{wave:0,wall:WALL,ammo:W().mag,reload:0,nextShot:0,aim:1,score:0,kills:0,shots:0,hits:0,friendSaved:0,friendShot:0,enemies:[],id:0,queue:[],spawnIn:0,gap:0,state:'gap',paused:false,heart:0,over:false,spent:0}}
+function buildWave(n){const q=[],cnt=5+2*n,pool=['runner','raider'];if(n>=2)pool.push('sapper');if(n>=3)pool.push('brute');
+ let last=-1,run=0;for(let i=0;i<cnt;i++){let l=ri(3);if(l===last&&run>=1){l=(l+1+ri(2))%3}run=l===last?run+1:0;last=l;q.push({k:pool[ri(pool.length)],lane:l})}
+ if(n>=2){q.splice(1+ri(q.length-1),0,{k:'friend',lane:ri(3)})}
+ if(n>=5){q.splice(2+ri(q.length-2),0,{k:'friend',lane:ri(3)})}return q}
+function spacing(n){return Math.max(.85,2.4-.25*n)*(ST.assist?1.15:1)}
+function mult(){return(1+.07*G.wave)*(ST.assist?.75:1)}
+function spawn(s){const T=TYPES[s.k],e={id:++G.id,k:s.k,lane:s.lane,d:0,hp:T.hp,max:T.hp,nextSnd:0,spd:T.spd*mult(),el:null};
+ const el=document.createElement('div');el.className='en'+(T.friend?' fr':'');el.innerHTML=T.em+'<i class="hp"></i>';$('#l'+s.lane).appendChild(el);e.el=el;G.enemies.push(e);
+ if(s.k==='sapper')humStart(e);
+ if(ST.call&&phase==='play')call(LN[s.lane]+(T.friend?' bell':''))}
+function removeE(e){humStop(e);if(e.el&&e.el.parentNode)e.el.parentNode.removeChild(e.el);G.enemies=G.enemies.filter(x=>x!==e)}
+function nearest(l){let b=null;G.enemies.forEach(e=>{if(e.lane===l&&(!b||e.d>b.d))b=e});return b}
+
+function setAim(l,silent){G.aim=l;$$('.lane').forEach((x,i)=>x.classList.toggle('aim',i===l));if(!silent)SND.aim(l,G.enemies.some(e=>e.lane===l))}
+function fire(l){
+ if(!G||phase!=='play'||G.paused||G.over)return;
+ if(l!=null&&l!==G.aim)setAim(l,true);
+ const n=performance.now()/1000,w=W();
+ if(G.reload>0){SND.click();return}
+ if(n<G.nextShot)return;
+ if(G.ammo<=0){SND.click();reload(true);return}
+ G.nextShot=n+w.gap;G.ammo--;G.shots++;SND.shot(w.id);
+ const t=nearest(G.aim),lane=$('#l'+G.aim);
+ if(!t||t.d<.02){setTimeout(()=>SND.miss(G.aim),40)}
+ else{G.hits++;t.hp-=w.dmg;t.el.querySelector('.hp').style.width=Math.max(0,t.hp/t.max*100)+'%';
+  setTimeout(()=>SND.hit(t.lane,t.k==='brute'),30);lane.classList.remove('flash');void lane.offsetWidth;lane.classList.add('flash');
+  if(t.hp<=0)kill(t)}
+ if(G.ammo<=0&&w.mag<=8){setOut('Magazine empty. Press R to reload.')}
+ hud()}
+function kill(e){const T=TYPES[e.k];setTimeout(()=>SND.die(e.lane,e.k),90);
+ if(T.friend){G.friendShot++;G.score=Math.max(0,G.score-60);G.wall=Math.max(0,G.wall-1);setTimeout(()=>SND.bad(),250);say('You shot the messenger at the '+LN[e.lane]+' gate. The wall loses a stone and your name loses its shine.');shake();removeE(e);checkLose();return}
+ G.kills++;G.score+=T.pts;try{Arsenal.count('kill')}catch(x){}
+ if(ST.call&&e.k==='sapper')call('Sapper down');removeE(e);hud()}
+function reload(auto){if(!G||G.paused||G.over||G.reload>0||G.ammo>=W().mag)return;const w=W();G.reload=w.rel;SND.reload(w.rel);if(ST.call)call(auto?'Empty. Reloading.':'Reloading.');hud()}
+function shake(){const f=$('#field');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}
+function checkLose(){if(G.wall<=0)end(false)}
+
+function startWave(){G.wave++;G.queue=buildWave(G.wave);G.spawnIn=1.5;G.state='wave';SND.horn();
+ hud();say('Wave '+G.wave+' of '+WAVES+'. '+(G.wave===1?'Listen for the footsteps and shoot.':G.wave===2?'A messenger with a bell may come. Do not shoot the bell.':G.wave===3?'Armoured brutes join. They take four hits.':'Faster and more of them.'))}
+function waveClear(){G.state='gap';G.gap=4;const bonus=1;G.wall=Math.min(WALL,G.wall+bonus);G.score+=50;
+ if(G.wave>=WAVES){end(true);return}
+ SND.good();G.ammo=W().mag;G.reload=0;hud();say('Wave '+G.wave+' cleared. The wall is repaired by one stone and your magazine is full. Wall '+G.wall+' of '+WALL+'. Next wave in four seconds.')}
+
+function tick(){
+ if(!G||G.paused||G.over)return;
+ const t=performance.now(),dt=Math.min(.12,(t-lastT)/1000);lastT=t;
+ if(G.reload>0){G.reload-=dt;if(G.reload<=0){G.reload=0;G.ammo=W().mag;if(ST.call)call('Ready');hud()}}
+ if(G.state==='gap'){G.gap-=dt;if(G.gap<=0)startWave()}
+ else if(G.state==='wave'){
+  if(G.queue.length){G.spawnIn-=dt;if(G.spawnIn<=0){spawn(G.queue.shift());G.spawnIn=spacing(G.wave)*(.7+rnd()*.6)}}
+  else if(!G.enemies.length)waveClear()}
+ const nt=now();
+ for(const e of G.enemies.slice()){
+  e.d+=e.spd*dt;
+  if(nt>=e.nextSnd){step(e);e.nextSnd=nt+intervalOf(e)}
+  if(e.k==='sapper')humSet(e);
+  if(e.d>=1){const T=TYPES[e.k];
+   if(T.friend){G.friendSaved++;G.wall=Math.min(WALL,G.wall+1);G.score+=30;try{Arsenal.count('friend')}catch(x){}SND.good();say('The messenger reaches the '+LN[e.lane]+' gate with supplies. The wall gains a stone.');removeE(e);hud()}
+   else{G.wall=Math.max(0,G.wall-T.dmg);SND.breach(T.dmg);shake();setOut('A '+T.n+' broke through the '+LN[e.lane]+' gate. Wall '+G.wall+'.');if(ST.call)call(LN[e.lane]+' breached. Wall '+G.wall);removeE(e);hud();checkLose();if(G.over)return}}
+  else if(e.el){e.el.style.top=(6+e.d*74)+'%'}}
+ /* a faint heartbeat when the wall is nearly gone */
+ if(G.wall<=3&&G.wall>0){G.heart-=dt;if(G.heart<=0){G.heart=.9;SND.thump();setTimeout(SND.thump,170)}}
+}
+
+/* ---------------- flow ---------------- */
+function show(id){['setup','play','over'].forEach(s=>$('#'+s).hidden=s!==id);phase=id==='play'?'play':id}
+function begin(){
+ const w=W();if(w.id!=='pistol'){const r=Arsenal.buy(w.id);if(!r.ok){setOut(r.msg+' Choosing the pistol instead.');doSpeak(r.msg+' Choosing the pistol instead.');ST.weapon=0;saveSt();paintSetup();return}}
+ try{Arsenal.begin('watch')}catch(e){}
+ ac();try{Sfx.stopIntro(600)}catch(e){}
+ G=newGame();$$('.en').forEach(x=>x.remove());show('play');phase='play';setAim(1,true);hud();
+ say('Night watch begins. Weapon: '+w.n+'. You aim at the North gate. Left and right arrows aim, space fires, or press Z, X, C to shoot West, North and River at once. R reloads.');
+ G.state='gap';G.gap=3;lastT=performance.now();clearInterval(timer);timer=setInterval(tick,40);document.activeElement&&document.activeElement.blur()}
+function end(win){if(G.over)return;G.over=true;clearInterval(timer);G.enemies.slice().forEach(humStop);
+ $$('.en').forEach(x=>x.remove());show('over');
+ const acc=G.shots?Math.round(100*G.hits/G.shots):0,wall=G.wall;
+ const rank=win?(wall>=8?'Captain of the Watch':wall>=4?'Sentinel':'Survivor'):'Fallen';
+ const fund=win?600+wall*50+G.friendSaved*80:G.wave*80;try{Arsenal.award(fund)}catch(e){}
+ const f=(()=>{try{return Arsenal.funds()}catch(e){return 0}})();
+ win?SND.win():SND.lose();
+ const txt=(win?'The dawn comes and the wall still stands. Rank: '+rank+'. ':'The wall has fallen on wave '+G.wave+'. ')+'Score '+G.score+'. Enemies stopped: '+G.kills+'. Accuracy: '+acc+' percent. Messengers saved: '+G.friendSaved+', shot: '+G.friendShot+'. Wall left: '+wall+' of '+WALL+'. You earned '+fund+' funds and now hold '+f+'.';
+ $('#oh').textContent=win?'Dawn: the wall holds':'The wall has fallen';$('#osum').textContent=txt;$('#hud').textContent='';
+ setOut(txt);try{Access.say(txt)}catch(e){}try{Sfx.done('watch',{rank:rank})}catch(e){}
+ setTimeout(()=>{try{$('#again').focus()}catch(e){}},300)}
+function pause(){if(!G||G.over||phase!=='play')return;G.paused=!G.paused;$('#b-pause').textContent=G.paused?'Resume (P)':'Pause (P)';
+ if(G.paused){G.enemies.forEach(e=>{if(e.hum)e.hum.g.gain.setTargetAtTime(0,AC.currentTime,.02)});say('Paused. Press P to resume.')}else{lastT=performance.now();say('Resumed.')}}
+function toMenu(){clearInterval(timer);try{G&&G.enemies.forEach(humStop)}catch(e){}try{speechSynthesis.cancel()}catch(e){}try{parent.postMessage({dt:'menu'},'*')}catch(e){}}
+function hear(){if(!G)return;const c=[0,0,0];G.enemies.forEach(e=>c[e.lane]++);
+ const nr=G.enemies.slice().sort((a,b)=>b.d-a.d)[0];
+ say('Wave '+G.wave+'. Wall '+G.wall+'. '+(G.reload>0?'Reloading. ':G.ammo+' shots left. ')+'Aiming '+LN[G.aim]+'. West '+c[0]+', North '+c[1]+', River '+c[2]+'. '+(nr?'Closest: '+TYPES[nr.k].n+' at the '+LN[nr.lane]+' gate.':'No enemies yet.'))}
+
+/* ---------------- setup screen ---------------- */
+function paintSetup(){const box=$('#wl');box.innerHTML='';let funds=0;try{funds=Arsenal.funds()}catch(e){}
+ WEAPONS.forEach((w,i)=>{const it=w.id==='pistol'?null:Arsenal.ITEMS[w.id],crate=(()=>{try{return(Arsenal.crates()[w.id]||0)>0}catch(e){return false}})();
+  const price=!it?'Free':crate?'Free crate':it.cost+' funds';
+  const b=document.createElement('button');b.type='button';b.className='btn wp'+(i===ST.weapon?' sel':'');b.setAttribute('aria-pressed',String(i===ST.weapon));
+  b.innerHTML='<span></span><small></small>';b.firstChild.textContent=(i+1)+'. '+w.n+' ('+price+')';b.lastChild.textContent=w.what+(it&&!crate&&it.cost>funds?' You cannot afford this yet.':'');
+  b.onclick=()=>{ST.weapon=i;saveSt();paintSetup();doSpeak(w.n+'. '+w.what)};box.appendChild(b)});
+ $('#o-as').textContent='Assisted mode: '+(ST.assist?'on (slower enemies)':'off (full speed)');$('#o-as').setAttribute('aria-pressed',String(!!ST.assist));
+ $('#o-co').textContent='Spoken callouts: '+(ST.call?'on (names each gate)':'off (sound only)');$('#o-co').setAttribute('aria-pressed',String(!!ST.call));
+ $('#b-as').textContent='Assisted: '+(ST.assist?'on':'off')+' (T)';$('#b-as').setAttribute('aria-pressed',String(!!ST.assist))}
+function toggleAssist(){ST.assist=ST.assist?0:1;saveSt();paintSetup();if(G&&phase==='play'){G.enemies.forEach(e=>{e.spd=TYPES[e.k].spd*mult()})}doSpeak('Assisted mode '+(ST.assist?'on':'off'))}
+function toIntro(){show('setup');phase='setup';paintSetup();$('#hud').textContent='';try{Arsenal.begin('watch')}catch(e){}
+ setOut('Choose your weapon, then press Enter to begin.');setTimeout(()=>{try{$('#sh').focus()}catch(e){}},50)}
+
+/* ---------------- wiring ---------------- */
+$('#start').onclick=begin;$('#again').onclick=begin;$('#change').onclick=toIntro;
+$('#s-menu').onclick=$('#b-menu').onclick=$('#o-menu').onclick=toMenu;
+$('#o-as').onclick=toggleAssist;$('#b-as').onclick=()=>{toggleAssist();document.activeElement.blur()};
+$('#o-co').onclick=()=>{ST.call=ST.call?0:1;saveSt();paintSetup();doSpeak('Callouts '+(ST.call?'on':'off'))};
+$('#b-pause').onclick=()=>{pause();document.activeElement.blur()};
+$('#b-rel').onclick=()=>{reload();document.activeElement.blur()};
+$('#b-hear').onclick=()=>{hear()};
+$$('[data-q]').forEach(b=>{const l=+b.dataset.q;b.onpointerdown=e=>{e.preventDefault();fire(l)};b.onclick=e=>{if(e.detail===0)fire(l)}});
+$$('[data-a]').forEach(b=>{const l=+b.dataset.a;b.onclick=()=>{if(G&&phase==='play'&&!G.paused)setAim(l)}});
+$('#b-fire').onpointerdown=e=>{e.preventDefault();fire()};$('#b-fire').onclick=e=>{if(e.detail===0)fire()};
+
+addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ const k=e.key,lk=k.length===1?k.toLowerCase():k,um=document.getElementById('ui-menu');
+ if(um&&!um.hidden)return;
+ if(k==='Escape'){e.preventDefault();toMenu();return}
+ if(phase==='setup'){
+  if(/^[1-4]$/.test(k)){e.preventDefault();ST.weapon=+k-1;saveSt();paintSetup();doSpeak(W().n+'. '+W().what);return}
+  if(lk==='t'){toggleAssist();return}
+  if(k==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();begin()}return}
+ if(phase==='over'){if(k==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();begin()}return}
+ if(phase!=='play')return;
+ if(lk==='p'){e.preventDefault();pause();return}
+ if(lk==='t'){e.preventDefault();toggleAssist();return}
+ if(G.paused)return;
+ if(k==='ArrowLeft'||lk==='a'){e.preventDefault();setAim((G.aim+2)%3);return}
+ if(k==='ArrowRight'||lk==='d'){e.preventDefault();setAim((G.aim+1)%3);return}
+ if(k==='1'||k==='2'||k==='3'){e.preventDefault();setAim(+k-1);return}
+ if(lk==='z'){e.preventDefault();fire(0);return}
+ if(lk==='x'){e.preventDefault();fire(1);return}
+ if(lk==='c'){e.preventDefault();fire(2);return}
+ if(k===' '||k==='ArrowUp'||(k==='Enter'&&e.target.tagName!=='BUTTON')){e.preventDefault();if(document.activeElement&&document.activeElement!==document.body&&document.activeElement.tagName==='BUTTON')document.activeElement.blur();fire();return}
+ if(lk==='r'){e.preventDefault();reload();return}
+ if(lk==='h'){e.preventDefault();hear();return}
+});
+addEventListener('blur',()=>{if(G&&phase==='play'&&!G.paused&&!G.over)pause()});
+
+try{Access.register({name:'watch',speak:t=>{if(!inSay)doSpeak(t)},busy:()=>true,
+ summary:()=>phase==='play'&&G?'Night Watch, wave '+G.wave+' of '+WAVES+'. Wall '+G.wall+'. '+G.ammo+' shots. Aiming '+LN[G.aim]+'. '+G.enemies.length+' enemies on the field.':'Night Watch. Choose a weapon and press Enter to begin.',
+ goal:()=>'Stop every enemy before it reaches the wall. Shoot the marching sounds, never the bell. Survive '+WAVES+' waves.',
+ compass:()=>{const it=(G?G.enemies:[]).map(e=>({pan:PAN[e.lane],label:TYPES[e.k].n}));return{items:it,say:it.length?it.map(x=>x.label).join(', ')+'.':'No enemies on the field.'}}})}catch(e){}
+window.NW={get g(){return G},fire,setAim,begin,get phase(){return phase}};
+toIntro();
+})();
+</script></body></html>

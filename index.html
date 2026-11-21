@@ -116,7 +116,8 @@ h1 small{-webkit-text-fill-color:var(--lamp)}
     <button class="btn" data-g="ajo" type="button"><span class="tag new">New · different every time</span><b>6. Midnight at Ajo Hall</b><span>A fresh whodunit every time. The thief is drawn at random from four suspects, a case navigator guides you, and the odds change with your choices.</span></button>
   </section>
 
-  <section class="grp" aria-labelledby="g2"><h2 id="g2">War strategy</h2>
+  <section class="grp" aria-labelledby="g2"><h2 id="g2">War and action</h2>
+    <button class="btn" data-g="watch" type="button"><span class="tag new">New · real time</span><b>7. Night Watch</b><span>A live shooting game by ear. Enemies march at three gates and you hear each one in your headphones. Aim at the sound and fire before they reach the wall. Do not shoot the messenger's bell.</span></button>
     <button class="btn" data-g="siege" type="button"><span class="tag">Strategy game</span><b>4. Siege of Ilesanmi</b><span>A war strategy game you play by ear. Listen for rams, towers and sappers, answer each one, hunt the spy in your council, and hold the citadel.</span></button>
   </section>
 
@@ -138,6 +139,7 @@ h1 small{-webkit-text-fill-color:var(--lamp)}
   <details>
     <summary>What's new in this edition</summary>
     <ul>
+      <li><b>New: Night Watch.</b> A real time shooting game by ear: enemies march at three gates, and you aim at each sound and fire. Gunshots, reloads and impacts are all live. Press <kbd>7</kbd>.</li>
       <li><b>New: Midnight at Ajo Hall.</b> A whodunit where the thief is drawn at random, so it is different every time. Press <kbd>6</kbd>.</li>
       <li><b>New: endings that vary.</b> The same case can end several ways, and about one game in three ends on a twist. Your funds carry into the Siege armoury.</li>
       <li><b>Accessibility everywhere.</b> In every game press <kbd>Q</kbd> for an audio compass, <kbd>W</kbd> for where you are, <kbd>G</kbd> for your goal, <kbd>Y</kbd> for a recap, <kbd>E</kbd> for the evidence board, <kbd>K</kbd> for high contrast, <kbd>F</kbd> for partner mode and <kbd>?</kbd> for help.</li>
@@ -185,7 +187,8 @@ h1 small{-webkit-text-fill-color:var(--lamp)}
     balogun: { src: 'games/balogun.html', title: 'The Balogun Case' },
     echo:    { src: 'games/echo.html',    title: 'Echo Detective: The Missing Ledger' },
     siege:   { src: 'games/siege.html',   title: 'Siege of Ilesanmi' },
-    ajo:     { src: 'games/ajo.html',     title: 'Midnight at Ajo Hall' }
+    ajo:     { src: 'games/ajo.html',     title: 'Midnight at Ajo Hall' },
+    watch:   { src: 'games/watch.html',   title: 'Night Watch' }
   };
   var campaign = false, current = null, seq = null;
   var SEQS = { both: ['balogun', 'echo'], full: ['balogun', 'echo', 'siege'] };
@@ -213,7 +216,7 @@ h1 small{-webkit-text-fill-color:var(--lamp)}
   function saveRec(game, res) { var r = rec(); r[game] = describe(game, res); try { localStorage.setItem('dt_record', JSON.stringify(r)); } catch (e) {} paintRecord(); }
   function recText() {
     var r = rec(), p = [];
-    if (r.balogun) p.push('The Balogun Case: ' + r.balogun); if (r.echo) p.push('Echo Detective: ' + r.echo); if (r.siege) p.push('Siege of Ilesanmi: ' + r.siege); if (r.ajo) p.push('Midnight at Ajo Hall: ' + r.ajo);
+    if (r.balogun) p.push('The Balogun Case: ' + r.balogun); if (r.echo) p.push('Echo Detective: ' + r.echo); if (r.siege) p.push('Siege of Ilesanmi: ' + r.siege); if (r.ajo) p.push('Midnight at Ajo Hall: ' + r.ajo); if (r.watch) p.push('Night Watch: ' + r.watch);
     return p.length ? 'Your record. ' + p.join('. ') + '.' : 'No missions finished yet. Choose one to begin.';
   }
   function paintRecord() { var el = $('#rec'); if (el) el.textContent = recText(); }
@@ -309,16 +312,19 @@ h1 small{-webkit-text-fill-color:var(--lamp)}
       else if (e.key === '5') chain('full');
       else if (e.key === '4') launch('siege', false);
       else if (e.key === '6') launch('ajo', false);
+      else if (e.key === '7') launch('watch', false);
       else if (e.key === 'm' || e.key === 'M') toggleMute();
     }
   });
 
   Access.noPanel = true;
   Access.register({
+    /* while a game is open in the frame, the menu must stay silent: keys typed in the game never reach this page, so its idle timer would otherwise nag */
+    busy: function () { return !$('#stage').hidden; },
     summary: function () {
       if (!$('#splash').hidden) return 'Welcome to The Detective. Press Enter to begin.';
       if (!$('#inter').hidden) return $('#ih').textContent + '. ' + $('#it').textContent;
-      return 'Main menu. Detective cases: 1, The Balogun Case. 2, Echo Detective. 6, Midnight at Ajo Hall, new. War strategy: 4, Siege of Ilesanmi. Campaigns: 3, both cases. 5, the full campaign. ' + recText();
+      return 'Main menu. Detective cases: 1, The Balogun Case. 2, Echo Detective. 6, Midnight at Ajo Hall, new. War and action: 7, Night Watch, a real time shooting game. 4, Siege of Ilesanmi. Campaigns: 3, both cases. 5, the full campaign. ' + recText();
     },
     goal: function () { return 'Choose a mission. For a quick game that is different every time, choose 6. For the whole story in order, choose 5, the full campaign. For a gentle start, choose 2.'; }
   });

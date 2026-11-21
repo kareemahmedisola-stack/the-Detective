@@ -186,7 +186,7 @@ function thread(){if(!K)return'';const p=possible();const fr=K.moves/MAXMOVES;le
  if(moveLeft()<=3)t+='Time is short. ';
  return t+Story.meters()+' '+Arsenal.brief()}
 
-function begin(){K=gen();Story.begin('ajo');Arsenal.begin('ajo');Story.bind(thread);startHum();hud();nb();SFX.flick();
+function begin(){try{Sfx.stopIntro(600)}catch(e){}K=gen();Story.begin('ajo');Arsenal.begin('ajo');Story.bind(thread);startHum();hud();nb();SFX.flick();
  const t='Saturday, eleven forty-five at night. Ajo Hall in Mushin is packed with members of the savings club. Mama Bisi the treasurer has just counted two point four million naira into the cash box. Then the generator coughs, the hall goes black for ninety seconds, and when the lights return, the box is gone. The doors were watched, so the thief is one of four people who were inside. '+SUS.map(s=>s.n+', '+s.role).join('; ')+'. You have twelve hours until the police arrive at dawn. Every hour you spend, the thief watches. Press a number to begin.';
  menu(t,['Begin the investigation'],()=>main(''))}
 function toMenu(){try{parent.postMessage({dt:'menu'},'*')}catch(e){}}

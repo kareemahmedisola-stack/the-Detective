@@ -203,3 +203,19 @@ Played with a built-in voice or your own screen reader (choose on the title scre
 - Midnight at Ajo Hall: numbered choice buttons, Back separated from the choices, a Game controls group (navigator hint, repeat, main menu), and Play again / Main menu buttons at the end. J and Escape now work.
 - Siege of Ilesanmi: positioning and battle-order screens are grouped under headings (ready-made plans, build your own, reset, confirm).
 - Service worker is now `detective-v11`, so installed copies pick up the new files.
+
+## Night Watch (new, real time)
+
+Press **7** on the menu. Enemies march at the West, North and River gates, and you hear each one panned left, centre or right. A runner pitters fast, a raider thuds, an armoured brute clanks, a sapper hums and rises in pitch, and a messenger rings a bell (do not shoot it: a messenger who reaches the wall repairs it). Everything runs live, with no waiting for turns.
+
+| Key | Action |
+|---|---|
+| Left / Right or A / D | Aim at the next gate |
+| 1, 2, 3 | Aim at West, North, River |
+| Space (or Up) | Fire at the aimed gate (hold for automatic weapons) |
+| Z, X, C | Aim and fire at West, North, River in one press |
+| R | Reload (firing on an empty magazine reloads for you) |
+| H | Hear where the enemies are |
+| P / T / Esc | Pause / assisted mode / main menu |
+
+Weapons: pistol (free), rifle, submachine gun and machine gun, bought with your funds when a night begins. Gunshots, reloads, hits, misses (a ricochet), breaches and a heartbeat when the wall is nearly gone are all synthesised live. Assisted mode (default) slows enemies and adds spoken gate callouts, which can be switched off for sound only. Touch players get big labelled buttons for every action. Funds earned carry into the Siege armoury, and Night Watch has its own contracts.
