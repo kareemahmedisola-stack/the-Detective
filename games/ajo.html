@@ -13,13 +13,22 @@ main{max-width:46rem;margin:1rem auto;padding:0 1.2rem}
 #out{background:#181432;border-left:5px solid var(--lamp);padding:1rem 1.2rem;border-radius:.5rem;min-height:7rem}
 .btn{display:block;width:100%;text-align:left;margin:.5rem 0;padding:.8rem 1rem;font:inherit;color:var(--ink);background:#2b2358;border:2px solid #4a3f8f;border-radius:.5rem;cursor:pointer}
 .btn:focus,.btn:hover{outline:3px solid var(--lamp);background:#3a2f78}
+.grp{margin:1rem 0 0;padding:0;border:0}.grp>h2{margin:0 0 .2rem;padding-bottom:.25rem;border-bottom:2px solid #4a3f8f;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lamp)}
+.grp .btn{display:flex;align-items:center;gap:.6rem;margin:.45rem 0;min-height:48px}.btn .n{flex:none;min-width:1.9rem;height:1.9rem;border-radius:50%;background:var(--lamp);color:#111;font-weight:800;display:grid;place-items:center;font-size:.95rem}
+.btn.back{background:#1a1636;border-style:dashed}.btn.back .n{background:#6a5a9a;color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:.5rem}.tools .btn{flex:1 1 9rem;width:auto;margin:.3rem 0;justify-content:center;text-align:center;background:#1d1538;border-color:#6a5a9a;font-size:1rem}
 #nb{margin-top:1.2rem;color:var(--mut);font-size:1rem}#nb b{color:var(--ink)}
 .cl{color:var(--ok)}.xx{color:var(--red)}
 </style></head><body class="dark">
 <header><h1>Midnight at Ajo Hall</h1><span id="mv" aria-live="off"></span></header>
 <main>
 <div id="out" role="status" aria-live="polite" tabindex="-1"></div>
-<div id="opts" role="group" aria-label="Choices"></div>
+<section class="grp" aria-labelledby="h-ch"><h2 id="h-ch">Your choices</h2><div id="opts" role="group" aria-label="Your choices"></div></section>
+<section class="grp" id="bkg" aria-labelledby="h-bk" hidden><h2 id="h-bk">Go back</h2><div id="bk"></div></section>
+<section class="grp" aria-labelledby="h-tl"><h2 id="h-tl">Game controls</h2><div class="tools" id="tools">
+ <button type="button" class="btn" id="t-nav">🧭 Case navigator hint (J)</button>
+ <button type="button" class="btn" id="t-rep">🔁 Hear the last message again (Enter)</button>
+ <button type="button" class="btn" id="t-menu">☰ Back to main menu (Esc)</button></div></section>
 <div id="nb" aria-label="Case notebook"></div>
 <p class="mut" style="color:var(--mut);font-size:.95rem">Keys: number keys choose, Enter repeats, J asks the case navigator for your best next move, Escape returns to the menu.</p>
 </main>
@@ -27,6 +36,7 @@ main{max-width:46rem;margin:1rem auto;padding:0 1.2rem}
 <script src="../js/sfx.js"></script>
 <script src="../js/story.js"></script>
 <script src="../js/arsenal.js"></script>
+<script src="../js/ui.js"></script>
 <script src="../js/access.js"></script>
 <script>
 (function(){
@@ -83,10 +93,14 @@ function startHum(){const c=ac();if(!c||hum)return;const o=c.createOscillator(),
 
 /* ---------- speech ---------- */
 let last='';
-function say(t){last=t;$('#out').textContent=t;try{if(window.Access&&Access.say)Access.say(t);else if(window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}}catch(e){}}
+let inSay=0;
+function say(t,vis){last=t;$('#out').textContent=vis||t;inSay=1;try{if(window.Access&&Access.say)Access.say(t);else if(window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}}catch(e){}inSay=0}
 let curOpts=[],curCb=null;
-function menu(prompt,opts,cb,keep){curOpts=opts;curCb=cb;const box=$('#opts');box.innerHTML='';opts.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=(i+1)+'. '+o;b.onclick=()=>pick(i);box.appendChild(b)});
- say(keep?prompt:prompt+' '+opts.map((o,i)=>'Option '+(i+1)+': '+o+'.').join(' '));const f=box.querySelector('button');if(f&&!keep)f.focus()}
+function menu(prompt,opts,cb,keep){curOpts=opts;curCb=cb;const box=$('#opts'),bk=$('#bk');box.innerHTML='';bk.innerHTML='';$('#bkg').hidden=true;
+ opts.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.className='btn';const isBack=/^Back/.test(o)&&opts.length>1&&i===opts.length-1;
+  b.innerHTML='<span class="n" aria-hidden="true"></span><span class="t"></span>';b.firstChild.textContent=i+1;b.lastChild.textContent=o;b.setAttribute('aria-label','Option '+(i+1)+': '+o);b.onclick=()=>pick(i);
+  if(isBack){b.classList.add('back');bk.appendChild(b);$('#bkg').hidden=false}else box.appendChild(b)});
+ say(keep?prompt:prompt+' '+opts.map((o,i)=>'Option '+(i+1)+': '+o+'.').join(' '),prompt);const f=box.querySelector('button');if(f&&!keep)f.focus()}
 function pick(i){if(!curCb||i<0||i>=curOpts.length)return;const cb=curCb;curCb=null;$('#opts').innerHTML='';cb(i)}
 
 /* ---------- the story ---------- */
@@ -157,9 +171,9 @@ function finish(win,id,text,pc){K.over=1;const M=Story.run().m;let eid=id;
  const tw=Story.twistEnd('ajo',eid,win);if(tw.text)eid=tw.id;
  const fund=({clean:700,trusted:800,shaky:500,wrong:100,escaped:150,betrayal:200,windfall:0,decoy:0})[eid];Arsenal.award((fund||0)+(tw.funds||0));
  if(win)SFX.win();else SFX.fail();
- const out=text+' '+Story.flavour('ajo',eid)+' '+tw.text+' '+Story.finish('ajo',eid)+' You now hold '+Arsenal.funds()+' funds. The thief was '+SUS[K.c].n+'. Press Enter to play again with a new thief.';
- hud();say(out);try{Sfx.done('ajo',{rank:win?'solved':'failed'})}catch(e){}
- K.over=2}
+ const out=text+' '+Story.flavour('ajo',eid)+' '+tw.text+' '+Story.finish('ajo',eid)+' You now hold '+Arsenal.funds()+' funds. The thief was '+SUS[K.c].n+'. ';
+ hud();K.over=2;try{Sfx.done('ajo',{rank:win?'solved':'failed'})}catch(e){}
+ menu(out,['Play again with a new thief','Back to the main menu'],i=>{if(i===0){begin()}else toMenu()},0)}
 
 /* ---------- the intelligent pointer ---------- */
 function thread(){if(!K)return'';const p=possible();const fr=K.moves/MAXMOVES;let t=Story.phase(fr)+' ';
@@ -175,10 +189,15 @@ function thread(){if(!K)return'';const p=possible();const fr=K.moves/MAXMOVES;le
 function begin(){K=gen();Story.begin('ajo');Arsenal.begin('ajo');Story.bind(thread);startHum();hud();nb();SFX.flick();
  const t='Saturday, eleven forty-five at night. Ajo Hall in Mushin is packed with members of the savings club. Mama Bisi the treasurer has just counted two point four million naira into the cash box. Then the generator coughs, the hall goes black for ninety seconds, and when the lights return, the box is gone. The doors were watched, so the thief is one of four people who were inside. '+SUS.map(s=>s.n+', '+s.role).join('; ')+'. You have twelve hours until the police arrive at dawn. Every hour you spend, the thief watches. Press a number to begin.';
  menu(t,['Begin the investigation'],()=>main(''))}
+function toMenu(){try{parent.postMessage({dt:'menu'},'*')}catch(e){}}
+$('#t-menu').onclick=toMenu;$('#t-rep').onclick=()=>{if(last)say(last,$('#out').textContent)};
+$('#t-nav').onclick=()=>{if(K&&!K.over)say('The navigator. '+thread(),'The navigator. '+thread())};
 addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&e.key==='Enter')return;
+ if(e.key==='Escape'){const m=document.getElementById('ui-menu');if(m&&!m.hidden)return;e.preventDefault();toMenu();return}
+ if((e.key==='j'||e.key==='J')&&K&&!K.over){e.preventDefault();$('#t-nav').click();return}
  if(/^[1-9]$/.test(e.key)&&curCb){e.preventDefault();pick(+e.key-1)}
- else if(e.key==='Enter'){if(K&&K.over===2){e.preventDefault();begin()}else if(last){e.preventDefault();say(last)}}});
-try{Access.register({name:'ajo',speak:t=>say(t),busy:()=>true})}catch(e){}
+ else if(e.key==='Enter'){if(K&&K.over===2){e.preventDefault();begin()}else if(last){e.preventDefault();say(last,$('#out').textContent)}}});
+try{Access.register({name:'ajo',speak:t=>{if(!inSay)say(t)},busy:()=>true})}catch(e){}
 begin();
 })();
 </script></body></html>

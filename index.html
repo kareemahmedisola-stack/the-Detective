@@ -73,6 +73,23 @@ h1 small{-webkit-text-fill-color:var(--lamp)}
 #offl{font-size:.9rem;color:#7be0a6}
 #iosHint{max-width:34rem;margin:.6rem auto 0;padding:.7rem .9rem;border:2px dashed var(--lamp);border-radius:12px;background:rgba(10,8,24,.8);text-align:left;font-size:.95rem}
 @media(prefers-reduced-motion:reduce){.logo,h1,#beams i{animation:none!important}}
+/* ---- layout fixes: nothing is cut off, every button reads label first, then description ---- */
+.screen{justify-content:flex-start}
+.screen>:first-child{margin-top:auto}.screen>:last-child{margin-bottom:auto}
+.screen{padding-bottom:max(5.5rem,calc(env(safe-area-inset-bottom) + 5rem))}
+.tape{opacity:.3;z-index:0}.screen{z-index:1}
+#menu .grp{width:min(92vw,520px);margin:1.1rem auto .1rem;padding:0;border:0;text-align:left}
+#menu .grp>h2{margin:0 0 .15rem;padding-bottom:.25rem;border-bottom:2px solid #55477f;font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lamp)}
+#menu .grp .btn{margin:.5rem 0}
+#menu .btn{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.2rem;width:100%}
+#menu .btn .tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#111;background:var(--lamp);border-radius:5px;padding:.05rem .45rem}
+#menu .btn .tag.new{background:#7be0a6}
+#menu .btn:hover .tag,#menu .btn:focus-visible .tag{background:#111;color:var(--tape)}
+#menu .btn .k{margin-left:auto;font-size:.8rem;color:var(--mut)}
+#menu .row{width:min(92vw,520px);margin:.4rem auto 0}
+#menu .row .sm{flex:1 1 12rem}
+#menu #rec{margin:.9rem auto .2rem;width:min(92vw,520px);padding:.6rem .8rem;border:1px solid #55477f;border-radius:10px;background:rgba(10,8,24,.75)}
+
 </style>
 </head>
 <body>
@@ -85,38 +102,49 @@ h1 small{-webkit-text-fill-color:var(--lamp)}
 <section id="splash" class="screen" aria-label="Welcome">
   <div class="logo" aria-hidden="true">🕵🏾</div>
   <h1>The Detective<small>AWESOME-PLANET</small></h1>
-  <p class="mut">Two cases. One siege. One campaign. Put on your headphones.</p>
+  <p class="mut">Three cases. One siege. One campaign. Put on your headphones.</p>
   <button id="enter" class="btn big" type="button">Press Enter or tap to begin</button>
 </section>
 
 <!-- 2. Menu -->
-<main id="menu" class="screen" hidden>
+<main id="menu" class="screen" hidden aria-label="Main menu">
   <h1 id="mh" tabindex="-1">The Detective<small>CHOOSE YOUR MISSION</small></h1>
-  <button class="btn" data-g="balogun" type="button"><b>1. The Balogun Case</b><span>Walk the market, echo the drums, defend Tunde with the Constitution.</span></button>
-  <button class="btn" data-g="echo" type="button"><b>2. Echo Detective: The Missing Ledger</b><span>A listening mystery on Lagos Island. Question, catch the liars, name the mastermind.</span></button>
-  <button class="btn" data-g="both" type="button"><b>3. Play both cases</b><span>Solve Balogun first, then continue straight into the Ledger case.</span></button>
-  <button class="btn" data-g="siege" type="button"><b>4. Siege of Ilesanmi</b><span>A war strategy game you play by ear. Listen for rams, towers and sappers, answer each one, hunt the spy in your council, and hold the citadel.</span></button>
-  <button class="btn" data-g="full" type="button"><b>5. Full campaign</b><span>The whole story in order: the Balogun Case, then the Ledger case, then the Siege of Ilesanmi. Your results are kept in a record.</span></button>
+
+  <section class="grp" aria-labelledby="g1"><h2 id="g1">Detective cases (one at a time)</h2>
+    <button class="btn" data-g="balogun" type="button"><span class="tag">Detective case</span><b>1. The Balogun Case</b><span>Walk the market, echo the drums, defend Tunde with the Constitution.</span></button>
+    <button class="btn" data-g="echo" type="button"><span class="tag">Detective case</span><b>2. Echo Detective: The Missing Ledger</b><span>A listening mystery on Lagos Island. Question, catch the liars, name the mastermind.</span></button>
+    <button class="btn" data-g="ajo" type="button"><span class="tag new">New · different every time</span><b>6. Midnight at Ajo Hall</b><span>A fresh whodunit every time. The thief is drawn at random from four suspects, a case navigator guides you, and the odds change with your choices.</span></button>
+  </section>
+
+  <section class="grp" aria-labelledby="g2"><h2 id="g2">War strategy</h2>
+    <button class="btn" data-g="siege" type="button"><span class="tag">Strategy game</span><b>4. Siege of Ilesanmi</b><span>A war strategy game you play by ear. Listen for rams, towers and sappers, answer each one, hunt the spy in your council, and hold the citadel.</span></button>
+  </section>
+
+  <section class="grp" aria-labelledby="g3"><h2 id="g3">Campaigns (several missions in a row)</h2>
+    <button class="btn" data-g="both" type="button"><span class="tag">2 missions</span><b>3. Play both cases</b><span>Solve Balogun first, then continue straight into the Ledger case.</span></button>
+    <button class="btn" data-g="full" type="button"><span class="tag">3 missions</span><b>5. Full campaign</b><span>The whole story in order: the Balogun Case, then the Ledger case, then the Siege of Ilesanmi. Your results are kept in a record.</span></button>
+  </section>
+
   <p id="rec" class="mut" aria-live="polite"></p>
-  <div class="row">
-    <button id="mute" class="sm" type="button" aria-pressed="false">🔊 Sound: on (M)</button>
-    <button id="install" class="sm" type="button" hidden>⬇ Install the app</button>
-  </div>
+
+  <section class="grp" aria-labelledby="g4"><h2 id="g4">Settings</h2>
+    <div class="row">
+      <button id="mute" class="sm" type="button" aria-pressed="false">🔊 Sound: on (M)</button>
+      <button id="install" class="sm" type="button" hidden>⬇ Install the app</button>
+    </div>
+  </section>
   <p id="offl" aria-live="polite" hidden>✓ Saved on this device. It plays offline.</p>
   <div id="iosHint" hidden><b>Install on iPhone or iPad:</b> tap the Share button in Safari, then <b>Add to Home Screen</b>.</div>
   <details>
     <summary>What's new in this edition</summary>
     <ul>
-      <li><b>New: accessibility everywhere.</b> In every game press <kbd>Q</kbd> for an audio compass, <kbd>W</kbd> for where you are, <kbd>G</kbd> for your goal, <kbd>Y</kbd> for a recap, <kbd>E</kbd> for the evidence board, <kbd>K</kbd> for high contrast, <kbd>F</kbd> for partner mode and <kbd>?</kbd> for help.</li>
-      <li><b>New: one campaign.</b> Press 5 to play all three missions in order, with story between them and a record of your results. Danger now shows as a pulsing red vignette, with film grain, scene cuts and cinematic bars at the big moments.</li>
-      <li><b>Rebuilt game:</b> Siege of Ilesanmi is now a deep strategy game. The enemy brings rams, towers, sappers and boats, each with its own sound and its own counter. Build works, hunt a spy who is different every game, and choose your way to win. Headphones recommended.</li>
-      <li>New: Lagos Radio, a map with travel between places, and Heat with police checkpoints in the detective cases.</li>
-      <li>Menu music plays here and before every case begins.</li>
-      <li>Accuse <b>the Chief</b> and he slaps you, then the sad tune plays.</li>
-      <li>Name the wrong person: the sad tune. Make a right decision: applause.</li>
-      <li>Name the real culprit and they run into <b>Lagos traffic</b>. Catch them and the police ask: "Why are you running?"</li>
-      <li>New: animated people who walk, talk, blush and dance, plus a <b>love story</b> in each case. Your choices decide the ending.</li>
-      <li>Watch out for tricks: fall for one and you will feel the emotional damage.</li>
+      <li><b>New: Midnight at Ajo Hall.</b> A whodunit where the thief is drawn at random, so it is different every time. Press <kbd>6</kbd>.</li>
+      <li><b>New: endings that vary.</b> The same case can end several ways, and about one game in three ends on a twist. Your funds carry into the Siege armoury.</li>
+      <li><b>Accessibility everywhere.</b> In every game press <kbd>Q</kbd> for an audio compass, <kbd>W</kbd> for where you are, <kbd>G</kbd> for your goal, <kbd>Y</kbd> for a recap, <kbd>E</kbd> for the evidence board, <kbd>K</kbd> for high contrast, <kbd>F</kbd> for partner mode and <kbd>?</kbd> for help.</li>
+      <li><b>One campaign.</b> Press 5 to play all three missions in order, with story between them and a record of your results.</li>
+      <li><b>Siege of Ilesanmi</b> is a deep strategy game: rams, towers, sappers and boats, each with its own sound and its own counter, and a spy who is different every game.</li>
+      <li>Lagos Radio, a map with travel between places, and Heat with police checkpoints in the detective cases.</li>
+      <li>Accuse <b>the Chief</b> and he slaps you. Name the real culprit and they run into Lagos traffic.</li>
     </ul>
     <p class="mut">Inside a case, press <kbd>Alt</kbd>+<kbd>M</kbd> or use the Menu button to come back here.</p>
   </details>
@@ -156,13 +184,25 @@ h1 small{-webkit-text-fill-color:var(--lamp)}
   var GAMES = {
     balogun: { src: 'games/balogun.html', title: 'The Balogun Case' },
     echo:    { src: 'games/echo.html',    title: 'Echo Detective: The Missing Ledger' },
-    siege:   { src: 'games/siege.html',   title: 'Siege of Ilesanmi' }
+    siege:   { src: 'games/siege.html',   title: 'Siege of Ilesanmi' },
+    ajo:     { src: 'games/ajo.html',     title: 'Midnight at Ajo Hall' }
   };
   var campaign = false, current = null, seq = null;
   var SEQS = { both: ['balogun', 'echo'], full: ['balogun', 'echo', 'siege'] };
+  function endOf(g) { try { return (JSON.parse(localStorage.getItem('det_story_v1')) || {}).lastEnd[g]; } catch (e) { return ''; } }
   var STORY = {
-    echo: 'Tunde walks free, and the drums of Balogun have gone quiet. But the market is whispering about a stolen ledger on Lagos Island, and a detective who listens this well is needed there.',
-    siege: 'Word of your gift for seeing through liars has travelled far beyond Lagos. A rider arrives from the ridge, half dead with dust: the citadel of Ilesanmi is surrounded, three sources are telling three different stories, and there is a spy in the council. They need a commander who can tell who is lying. Put on your headphones.'
+    echo: function () {
+      var e = endOf('balogun');
+      return e === 'costly' ? 'Tunde walks free, but the syndicate that bought Inspector Danladi now knows your face, and shopkeepers cross the road to avoid you. Yet a ledger has been stolen on Lagos Island with the same fingerprints. You cannot look away.'
+        : e === 'plea' ? 'Tunde walks free, and the quiet confession left you a name: the lender behind the market debts. A stolen ledger on Lagos Island may be the next link in his chain.'
+        : e === 'adjourned' ? 'Tunde is out on bail, but the real thief is still free and laughing. Then a ledger vanishes on Lagos Island, and the pattern is the same. This time you cannot afford a weak case.'
+        : 'Tunde walks free, and Balogun trusts you. A ledger has now been stolen on Lagos Island, and the people who ask for your help say the same thing: a stranger has been buying debts.';
+    },
+    siege: function () {
+      var e = endOf('echo');
+      return (e === 'scandal' || e === 'second' ? 'The Chief fell, but only just, and his money did not fall with him. ' : 'The Chief is in the dock, and the ledger gave up a name. ') +
+        'That name leads inland: the syndicate has lent gold to a warlord, and the citadel of Ilesanmi is surrounded. A rider arrives from the ridge, half dead with dust. Three informants tell three different stories and there is a spy in the council. They need a commander who can tell who is lying. Put on your headphones.';
+    }
   };
   function rec() { try { return JSON.parse(localStorage.getItem('dt_record') || '{}'); } catch (e) { return {}; } }
   function describe(game, res) {
@@ -173,7 +213,7 @@ h1 small{-webkit-text-fill-color:var(--lamp)}
   function saveRec(game, res) { var r = rec(); r[game] = describe(game, res); try { localStorage.setItem('dt_record', JSON.stringify(r)); } catch (e) {} paintRecord(); }
   function recText() {
     var r = rec(), p = [];
-    if (r.balogun) p.push('The Balogun Case: ' + r.balogun); if (r.echo) p.push('Echo Detective: ' + r.echo); if (r.siege) p.push('Siege of Ilesanmi: ' + r.siege);
+    if (r.balogun) p.push('The Balogun Case: ' + r.balogun); if (r.echo) p.push('Echo Detective: ' + r.echo); if (r.siege) p.push('Siege of Ilesanmi: ' + r.siege); if (r.ajo) p.push('Midnight at Ajo Hall: ' + r.ajo);
     return p.length ? 'Your record. ' + p.join('. ') + '.' : 'No missions finished yet. Choose one to begin.';
   }
   function paintRecord() { var el = $('#rec'); if (el) el.textContent = recText(); }
@@ -215,7 +255,7 @@ h1 small{-webkit-text-fill-color:var(--lamp)}
   function nextMission() {
     var i = seq ? seq.indexOf(current) : -1, nxt = seq && seq[i + 1];
     $('#next').hidden = true;
-    if (nxt) showInter('Mission ' + (i + 2) + ' of ' + seq.length + ': ' + GAMES[nxt].title, STORY[nxt] || '', 'Begin the mission (Enter)', function () { launch(nxt, true); });
+    if (nxt) showInter('Mission ' + (i + 2) + ' of ' + seq.length + ': ' + GAMES[nxt].title, (typeof STORY[nxt] === 'function' ? STORY[nxt]() : STORY[nxt]) || '', 'Begin the mission (Enter)', function () { launch(nxt, true); });
     else showInter('Campaign complete', recText() + (seq && seq.indexOf('siege') >= 0 ? ' You cleared a boy\'s name, caught a ledger thief, and held a citadel. Lagos will remember.' : ' You cleared a boy\'s name and caught a ledger thief. Lagos will remember.'), 'Back to the main menu (Enter)', showMenu);
   }
 
@@ -268,6 +308,7 @@ h1 small{-webkit-text-fill-color:var(--lamp)}
       else if (e.key === '3') chain('both');
       else if (e.key === '5') chain('full');
       else if (e.key === '4') launch('siege', false);
+      else if (e.key === '6') launch('ajo', false);
       else if (e.key === 'm' || e.key === 'M') toggleMute();
     }
   });
@@ -277,9 +318,9 @@ h1 small{-webkit-text-fill-color:var(--lamp)}
     summary: function () {
       if (!$('#splash').hidden) return 'Welcome to The Detective. Press Enter to begin.';
       if (!$('#inter').hidden) return $('#ih').textContent + '. ' + $('#it').textContent;
-      return 'Main menu. 1, The Balogun Case. 2, Echo Detective. 3, both cases. 4, Siege of Ilesanmi. 5, the full campaign. ' + recText();
+      return 'Main menu. Detective cases: 1, The Balogun Case. 2, Echo Detective. 6, Midnight at Ajo Hall, new. War strategy: 4, Siege of Ilesanmi. Campaigns: 3, both cases. 5, the full campaign. ' + recText();
     },
-    goal: function () { return 'Choose a mission. For the whole story in order, choose 5, the full campaign. For a gentle start, choose 2.'; }
+    goal: function () { return 'Choose a mission. For a quick game that is different every time, choose 6. For the whole story in order, choose 5, the full campaign. For a gentle start, choose 2.'; }
   });
   /* ---- deep links: index.html?g=balogun|echo|siege|both|full (also the app-icon shortcuts) ---- */
   var wantGame = null;
