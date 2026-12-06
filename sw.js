@@ -1,7 +1,7 @@
 /* The Detective - service worker
    Caches the whole game on first visit, so it installs as an app and then plays with no network.
    Bump VERSION whenever a file changes, so players get the new files. */
-const VERSION = 'detective-v13';
+const VERSION = 'detective-v14';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './games/balogun.html', './games/echo.html', './games/siege.html', './games/ajo.html',

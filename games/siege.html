@@ -288,7 +288,7 @@ V.title=()=>{
   <label class="f">Speech speed<select id="sr"><option value="0.85">Slower</option><option value="1">Normal</option><option value="1.2">Faster</option></select></label>
   <label class="f">Sound volume<input type="range" id="sv" min="0.2" max="1" step="0.05" aria-label="Sound volume"></label>
   <button class="btn primary" id="start">Begin the siege</button>
-  <div class="card"><b>Keys.</b> <kbd>1</kbd> to <kbd>9</kbd> and <kbd>0</kbd> choose. <kbd>Enter</kbd> continues or skips speech. <kbd>S</kbd> status. <kbd>I</kbd> intelligence, including who the spy may be. <kbd>M</kbd> hear the menu again. <kbd>H</kbd> a strategic hint (costs a little renown). <kbd>R</kbd> repeat. <kbd>L</kbd> listen to the night again. <kbd>T</kbd> longer decision time. <kbd>Esc</kbd> back. <kbd>Alt</kbd>+<kbd>M</kbd> main menu.<br><b>Night fight keys:</b> <kbd>Space</kbd> fires, <kbd>Left</kbd> and <kbd>Right</kbd> arrows turn between West, North and River. You can choose your own keys in Battle orders, option 7.</div>`;
+  <div class="card"><b>Keys.</b> <kbd>1</kbd> to <kbd>9</kbd> and <kbd>0</kbd> choose. <kbd>Enter</kbd> continues or skips speech. <kbd>S</kbd> status. <kbd>I</kbd> intelligence, including who the spy may be. <kbd>M</kbd> hear the menu again. <kbd>H</kbd> a strategic hint (costs a little renown). <kbd>R</kbd> repeat. <kbd>L</kbd> listen to the night again. <kbd>T</kbd> longer decision time. <kbd>Esc</kbd> back. <kbd>Alt</kbd>+<kbd>M</kbd> main menu.<br><b>The Night Watch (the live fight at the end of each day), keys:</b> <kbd>Space</kbd> fires, <kbd>Left</kbd> and <kbd>Right</kbd> arrows turn between West, North and River. You can choose your own keys in Battle orders, option 7.</div>`;
   $("#df").value=ST.diff||"easy";$("#df").onchange=e=>{ST.diff=e.target.value;saveST()};$("#sm").value=ST.mode==="sr"?"sr":"game";$("#sr").value=String(ST.rate);$("#sv").value=ST.vol;fillVoiceSel();
   $("#sm").onchange=e=>{ST.mode=e.target.value;saveST()};$("#vsel").onchange=e=>{ST.voice=e.target.value;saveST()};$("#sr").onchange=e=>{ST.rate=+e.target.value;saveST()};
   $("#sv").oninput=e=>{ST.vol=+e.target.value;saveST();AU.setVol(ST.vol)};
@@ -606,10 +606,10 @@ async function runAssault(){
     if(x.info.destroyed||x.info.answer==="mine"||x.info.answer==="boom"){AU.ok();await wait(300)}}
   fxShake();S.lastLive=null;
   if(ST.live!==false&&window.LiveFire){
-    await say2([{t:"The engines have reached the wall. Now the fight is yours. Hold the wall. "+keysText(),v:0}]);if(my!==SEQ)return;
+    await say2([{t:"The engines have reached the wall. The Night Watch begins, and the fight is yours. Hold the wall. "+keysText(),v:0}]);if(my!==SEQ)return;
     const L=await liveFight(st);if(my!==SEQ)return;cur="assault";applyLive(st,L);hud();
     main.innerHTML=`<h2 id="vh" tabindex="-1">The assault</h2><p>Listen.</p>`;$("#vh").focus();
-    await say2([{t:"The fight on the wall is over. "+liveSummary(L),v:0}]);if(my!==SEQ)return;
+    await say2([{t:"The Night Watch is over. "+liveSummary(L),v:0}]);if(my!==SEQ)return;
   }
   let choice=null;
   if(st.pending.length){
@@ -651,7 +651,7 @@ V.aftermath=({res,st})=>{
   ${res.truce?"<p>No assault came tonight. But the enemy used the time.</p>":`<div class="card">${SECT.map(s=>{const x=res.sec[s];return `<b>${cap1(nm(s))}</b> ${x.fb?"fell back":OUT[x.out]}. ${x.defLoss} of yours fell, wall now ${Math.round(x.wall)} of 10. That was ${x.role==="main"?"the main attack":x.role==="feint"?"the feint":"a probe"}, with ${TYP[x.type].name}.${x.info.answer?" "+answerText(s,{info:x.info,type:x.type}):""}`}).join("<br>")}</div>`}
   ${learn.length?`<div class="card"><b>What the dark hid.</b> ${learn.join(" ")}</div>`:""}
   ${rv.length?`<div class="card"><b>Who was right?</b> The main assault fell on ${nm(res.plan.main)}.<br>${rv.map(r=>`${WHO[r.src].n.split(",")[0]} said ${nm(r.claim)}: <b>${r.ok?"right":"wrong"}</b>.`).join("<br>")}</div>`:""}
-  ${S.lastLive?`<div class="card"><b>Your shooting.</b> ${liveSummary(S.lastLive)}</div>`:""}
+  ${S.lastLive?`<div class="card"><b>Your Night Watch.</b> ${liveSummary(S.lastLive)}</div>`:""}
   ${baitLine?`<div class="card"><b>The bait.</b> ${baitLine}</div>`:""}
   <div class="card"><b>Renown earned tonight:</b> ${res.score||0}. Total ${S.score}. ${SG.assessment(S).length&&!S.src[S.mole].exposed?assessWords():""}</div>
   ${(res.upkeep||[]).map(u=>`<div class="card">${u}</div>`).join("")}
