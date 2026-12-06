@@ -60,6 +60,7 @@ kbd{background:#0c0710;border:1px solid #6a4540;border-bottom-width:3px;border-r
 <script src="../js/ui.js"></script>
 <script src="../js/story.js"></script>
 <script src="../js/arsenal.js"></script>
+<script src="../js/livefire.js"></script>
 <script>try{Tense.layers({heart:false,dread:false})}catch(e){}</script>
 <script src="../js/access.js"></script>
 <script>
@@ -176,7 +177,7 @@ const rank=["Fallen Commander","Survivor of Ilesanmi","Defender of Ilesanmi","Le
 let S=null,cur="title",ctx={},backFn=null,SEQ=0;
 const main=$("#main");
 function go(v,a){try{Atmos.cut(260)}catch(x){}SEQ++;skipFn=null;cur=v;ctx=a||{};backFn=null;V[v](ctx);const h=$("#vh");if(h)h.focus({preventScroll:true});window.scrollTo(0,0);
-  main.setAttribute("role",["orders","choose","setup","decide","night","battle","dawn","aftermath"].includes(v)?"application":"group");hud()}
+  main.setAttribute("role",["orders","choose","setup","decide","night","battle","arms","dawn","aftermath"].includes(v)?"application":"group");hud()}
 function hud(){const h=$("#hud");if(!S){h.textContent="";return}
   h.textContent=`Day ${S.day} · Orders ${S.ap} · Troops ${SG.total(S)} · Food ${fmt(S.food)} · Morale ${Math.round(S.morale)}/10 · Walls ${["W","N","R"].map(s=>Math.round(S.wall[s])).join("/")}`;
   paintScene();try{Atmos.danger(dangerNow())}catch(x){}}
@@ -280,14 +281,14 @@ V.title=()=>{
   main.innerHTML=`<h2 id="vh" tabindex="-1">Siege of Ilesanmi: Reforged</h2>
   <p class="hint">A war strategy game you play by ear. Use headphones: the West Gate is on your left, the North Wall straight ahead, and the River Gate on your right.</p>
   <div class="card"><p>The citadel of Ilesanmi has stood on its ridge for three hundred years. This dry season the warlord Zarkan and his Northern Confederacy have surrounded it. Behind you, thirty thousand people. In front, war-tones. A relief army marches from the coast, but the roads are long.</p>
-  <p><b>How the war works.</b> By day you give orders: build, scout, raid, send riders, hunt the spy. At dusk you listen to the enemy. Rams thud, towers creak, sappers scratch under the ground, boats splash. Then you answer each weapon with the right counter. At night the enemy strikes, and when a line breaks you choose: commit the reserve, fall back, or hold. <b>One of your three informants is the enemy's spy, and it is different every game.</b></p></div>
+  <p><b>How the war works.</b> By day you give orders: build, scout, raid, send riders, hunt the spy. At dusk you listen to the enemy. Rams thud, towers creak, sappers scratch under the ground, boats splash. Then you answer each weapon with the right counter. At night the enemy strikes and <b>you take the wall yourself: a live fight where you shoot the attackers by ear</b>. The more you stop, the better your line holds. When a line is breaking you choose: commit the reserve, fall back, or hold. <b>One of your three informants is the enemy's spy, and it is different every game.</b></p></div>
   <label class="f">How should the game speak?<select id="sm"><option value="game">Built-in voices (recommended)</option><option value="sr">My screen reader reads it</option></select></label>
   <label class="f">Difficulty<select id="df"><option value="easy">Recruit: a fairer fight, good for your first siege</option><option value="hard">Commander: a larger enemy, earlier weapons</option><option value="warlord">Warlord: a vast host, scarce supplies, weapons arrive early</option></select></label>
   <label class="f">Voice<select id="vsel"></select></label>
   <label class="f">Speech speed<select id="sr"><option value="0.85">Slower</option><option value="1">Normal</option><option value="1.2">Faster</option></select></label>
   <label class="f">Sound volume<input type="range" id="sv" min="0.2" max="1" step="0.05" aria-label="Sound volume"></label>
   <button class="btn primary" id="start">Begin the siege</button>
-  <div class="card"><b>Keys.</b> <kbd>1</kbd> to <kbd>9</kbd> and <kbd>0</kbd> choose. <kbd>Enter</kbd> continues or skips speech. <kbd>S</kbd> status. <kbd>I</kbd> intelligence, including who the spy may be. <kbd>M</kbd> hear the menu again. <kbd>H</kbd> a strategic hint (costs a little renown). <kbd>R</kbd> repeat. <kbd>L</kbd> listen to the night again. <kbd>T</kbd> longer decision time. <kbd>Esc</kbd> back. <kbd>Alt</kbd>+<kbd>M</kbd> main menu.</div>`;
+  <div class="card"><b>Keys.</b> <kbd>1</kbd> to <kbd>9</kbd> and <kbd>0</kbd> choose. <kbd>Enter</kbd> continues or skips speech. <kbd>S</kbd> status. <kbd>I</kbd> intelligence, including who the spy may be. <kbd>M</kbd> hear the menu again. <kbd>H</kbd> a strategic hint (costs a little renown). <kbd>R</kbd> repeat. <kbd>L</kbd> listen to the night again. <kbd>T</kbd> longer decision time. <kbd>Esc</kbd> back. <kbd>Alt</kbd>+<kbd>M</kbd> main menu.<br><b>Night fight keys:</b> <kbd>Space</kbd> fires, <kbd>Left</kbd> and <kbd>Right</kbd> arrows turn between West, North and River. You can choose your own keys in Battle orders, option 7.</div>`;
   $("#df").value=ST.diff||"easy";$("#df").onchange=e=>{ST.diff=e.target.value;saveST()};$("#sm").value=ST.mode==="sr"?"sr":"game";$("#sr").value=String(ST.rate);$("#sv").value=ST.vol;fillVoiceSel();
   $("#sm").onchange=e=>{ST.mode=e.target.value;saveST()};$("#vsel").onchange=e=>{ST.voice=e.target.value;saveST()};$("#sr").onchange=e=>{ST.rate=+e.target.value;saveST()};
   $("#sv").oninput=e=>{ST.vol=+e.target.value;saveST();AU.setVol(ST.vol)};
@@ -504,7 +505,7 @@ V.night=()=>{
 
 /* ===================== BATTLE ORDERS: answer each weapon ===================== */
 function cmdList(){return S.cmd.length?S.cmd.map(c=>SG.CMD[c.k].name+" at "+nm(c.s)).join("; "):"none yet"}
-function battleMenuSpeech(){return "Battle orders. "+S.cp+" command points left. Given so far: "+cmdList()+". Oil left: "+S.oil+". Press 1 to pour boiling oil, which burns rams and ladders. 2 to loose fire arrows, which burn towers and boats. 3 to sally out against any siege engine. 4 to brace a wall. 5 to cancel all orders. 6 to hear the night again. Enter to begin the battle."}
+function battleMenuSpeech(){return "Battle orders. "+S.cp+" command points left. Given so far: "+cmdList()+". Oil left: "+S.oil+". Press 1 to pour boiling oil, which burns rams and ladders. 2 to loose fire arrows, which burn towers and boats. 3 to sally out against any siege engine. 4 to brace a wall. 5 to cancel all orders. 6 to hear the night again. 7 to choose your weapon and shooting keys. Enter to begin the battle."}
 V.battle=({msg})=>{
   setSky(true);showTypes(S.heard);paintScene();
   main.innerHTML=`<h2 id="vh" tabindex="-1">Battle orders</h2>
@@ -515,17 +516,55 @@ V.battle=({msg})=>{
   <button class="btn" data-k="2">2. ${SG.CMD.fire.name}. ${SG.CMD.fire.what}</button>
   <button class="btn" data-k="3">3. ${SG.CMD.sally.name}. ${SG.CMD.sally.what}</button>
   <button class="btn" data-k="4">4. ${SG.CMD.brace.name}. ${SG.CMD.brace.what}</button></section>
-  <section class="grp" aria-labelledby="gb2"><h3 id="gb2">Other actions</h3><div class="row"><button class="btn ghost" data-k="5">5. Cancel all battle orders</button><button class="btn ghost" data-k="6">6. Listen to the night again</button></div></section>
+  <section class="grp" aria-labelledby="gb2"><h3 id="gb2">Other actions</h3><div class="row"><button class="btn ghost" data-k="5">5. Cancel all battle orders</button><button class="btn ghost" data-k="6">6. Listen to the night again</button></div>
+  <button class="btn" data-k="7">7. My weapon and shooting keys. Now: ${handName()}. ${keysText()}</button></section>
   <section class="grp" aria-labelledby="gb3"><h3 id="gb3">Confirm</h3><button class="btn primary" id="go">Begin the battle (Enter)</button></section>`;
   const K=["oil","fire","sally","brace"];
   $$("[data-k]").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
     if(k<=4){if(S.cp<1){AU.bad();sayq([{t:"You have no command points left. Press 5 to cancel, or Enter to begin the battle.",v:0}]);return}
       choose(SG.CMD[K[k-1]].name+" at which sector?",SECT.map(s=>({t:cap1(nm(s))+" ("+DIR[s]+"). You heard: "+(S.heard[s].type?TYP[S.heard[s].type].name:"nothing clear")+". "+S.troops[s]+" soldiers.",v:s})),s=>{const r=SG.addCmd(S,K[k-1],s);r.ok?AU.ok():AU.bad();hud();go("battle",{msg:r.msg})},()=>go("battle",{msg:"Cancelled."}))}
+    else if(k===7){go("arms",{})}
     else if(k===5){const r=SG.clearCmds(S);hud();go("battle",{msg:r.msg})}
     else{SEQ++;const m=SEQ;listenNight(m).then(()=>{if(m===SEQ)say2([{t:"Press Enter to begin the battle, or give more orders.",v:0}],true)})}});
   $("#go").onclick=()=>{SEQ++;if(SYN)SYN.cancel();AU.stopHeart();runAssault()};
   if(msg)sayq([{t:msg+" "+S.cp+" command points left. Press M to hear the menu, Enter to begin the battle.",v:0}]);else sayq([{t:battleMenuSpeech(),v:0}]);
 };
+
+/* ===================== YOUR WEAPON AND SHOOTING KEYS (the live night fight) ===================== */
+function handName(){const w=LiveFire.WEAPONS.find(x=>x.id===(S.weapon||"pistol"));return w?w.n:"Pistol"}
+function keysText(){const K=LiveFire.keys(),n=LiveFire.keyName;return "Fire: "+n(K.fire)+". Turn left: "+n(K.left)+". Turn right: "+n(K.right)+"."}
+function armsSpeech(){return "Your weapon and shooting keys. Now holding the "+handName()+". "+keysText()+" Press 1 pistol, 2 rifle, 3 submachine gun, 4 machine gun, 5 sniper rifle, 6 rocket launcher. 7 to choose your own shooting keys. 8 to switch the live fight on or off. 9 to switch spoken callouts on or off. Enter to go back to battle orders."}
+V.arms=({msg})=>{
+  S.hand=S.hand||{pistol:1};S.weapon=S.weapon||"pistol";const W=LiveFire.WEAPONS,C=Arsenal.crates();
+  const price=w=>S.hand[w.id]?"owned":w.id==="pistol"?"free":C[w.id]?"free crate":Arsenal.ITEMS[w.id].cost+" funds";
+  main.innerHTML=`<h2 id="vh" tabindex="-1">Your weapon and shooting keys</h2>
+  <p>At night you hold the wall yourself. You hear the attackers in your headphones, turn to face a gate, and shoot. Funds: <b>${Arsenal.funds()}</b>. Holding: <b>${handName()}</b>.</p>
+  <div class="card"><b>Your keys.</b> ${keysText()}<br>Also: 1, 2, 3 face a gate. Z, X, C face and fire at West, North, River. R reloads. H tells you where they are. P pauses.</div>
+  <section class="grp" aria-labelledby="ga1"><h3 id="ga1">Choose your weapon</h3>
+  ${W.map((w,i)=>`<button class="btn" data-k="${i+1}">${i+1}. ${w.n} (${price(w)})${w.id===S.weapon?" - holding":""}. ${w.what}</button>`).join("")}</section>
+  <section class="grp" aria-labelledby="ga2"><h3 id="ga2">Controls</h3>
+  <button class="btn" data-k="7">7. Choose my own shooting keys</button>
+  <button class="btn" data-k="8">8. Live shooting: ${ST.live!==false?"on":"off (the battle is decided automatically)"}</button>
+  <button class="btn" data-k="9">9. Spoken callouts: ${LiveFire.settings.call?"on":"off"}</button>
+  <button class="btn primary" id="go">Back to battle orders (Enter)</button></section>`;
+  backFn=()=>go("battle",{});$("#go").onclick=()=>go("battle",{});
+  $$("[data-k]").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
+    if(k>=1&&k<=6){const w=W[k-1];if(!S.hand[w.id]){const r=Arsenal.buy(w.id);if(!r.ok){AU.bad();go("arms",{msg:r.msg});return}S.hand[w.id]=1}
+      S.weapon=w.id;try{Arsenal.snd(w.id,0)}catch(x){}go("arms",{msg:w.n+" in your hands. "+w.what})}
+    else if(k===7){SEQ++;LiveFire.rebind(t=>sayq([{t,v:0}])).then(()=>go("arms",{}))}
+    else if(k===8){ST.live=ST.live===false;saveST();go("arms",{msg:"Live shooting "+(ST.live?"on.":"off. The night battle is decided automatically.")})}
+    else if(k===9){const on=LiveFire.toggleCalls();go("arms",{msg:"Spoken callouts "+(on?"on.":"off. Sound only.")})}});
+  sayq([{t:msg?msg+" Press Enter to go back, or choose again.":armsSpeech(),v:0}]);
+};
+function liveSummary(L){const pc=L.total?Math.round(100*L.stopped/L.total):100,lk=SECT.filter(s=>L.sec[s].leaked).map(s=>nm(s).replace("the ","")+" "+L.sec[s].leaked);
+  return "You stopped "+pc+" percent of the attackers"+(L.kills?", "+L.kills+" down":"")+". "+(lk.length?"Got through: "+lk.join(", ")+". ":"None got through. ")+(L.friendSaved?"A messenger reached you with grain. ":"")+(L.friendShot?"You shot a messenger and the garrison noticed. ":"")}
+function liveFight(st){S.hand=S.hand||{pistol:1};S.weapon=S.weapon||"pistol";cur="live";
+  return LiveFire.run({root:main,st,day:S.day,gear:S.gear,weapon:S.weapon,assist:!!(Sfx.assist&&Sfx.assist()),say:t=>sayq([{t,v:0}])})}
+function applyLive(st,L){
+  SECT.forEach(s=>{const x=st.sec[s],r=L.sec[s],k=r.total?r.stopped/r.total:1;x.liveK=k;x.A*=1.15-.5*k;x.r=x.D/x.A;x.out=SG.classify(x.r)});
+  st.pending=SECT.filter(s=>st.sec[s].out==="wavering"||st.sec[s].out==="breach");
+  S.morale=Math.max(0,Math.min(10,S.morale+.4*L.friendSaved-.6*L.friendShot));S.score+=Math.round(L.stopped/2);
+  const lv=S.live=S.live||{kills:0,shots:0,hits:0,stopped:0,total:0};lv.kills+=L.kills;lv.shots+=L.shots;lv.hits+=L.hits;lv.stopped+=L.stopped;lv.total+=L.total;S.lastLive=L}
 
 /* ===================== THE ASSAULT ===================== */
 const CONTACT={ladders:"Ladders slam against the stone.",ram:"The ram batters the gate.",tower:"The siege tower grinds against the wall.",sappers:"The ground trembles as sappers burrow under the wall.",boats:"Boats grind onto the bank below the gate."};
@@ -565,7 +604,13 @@ async function runAssault(){
     if(x.info.answer==="oil"||x.info.answer==="fire")fxPulse(s);
     await say2([{t:cap1(DIR[s])+": "+CONTACT[x.type]+" "+answerText(s,x),v:0}]);if(my!==SEQ)return;
     if(x.info.destroyed||x.info.answer==="mine"||x.info.answer==="boom"){AU.ok();await wait(300)}}
-  fxShake();
+  fxShake();S.lastLive=null;
+  if(ST.live!==false&&window.LiveFire){
+    await say2([{t:"The engines have reached the wall. Now the fight is yours. Hold the wall. "+keysText(),v:0}]);if(my!==SEQ)return;
+    const L=await liveFight(st);if(my!==SEQ)return;cur="assault";applyLive(st,L);hud();
+    main.innerHTML=`<h2 id="vh" tabindex="-1">The assault</h2><p>Listen.</p>`;$("#vh").focus();
+    await say2([{t:"The fight on the wall is over. "+liveSummary(L),v:0}]);if(my!==SEQ)return;
+  }
   let choice=null;
   if(st.pending.length){
     AU.heart(130,12000,.5);AU.horn(0,120,1,.1);
@@ -606,6 +651,7 @@ V.aftermath=({res,st})=>{
   ${res.truce?"<p>No assault came tonight. But the enemy used the time.</p>":`<div class="card">${SECT.map(s=>{const x=res.sec[s];return `<b>${cap1(nm(s))}</b> ${x.fb?"fell back":OUT[x.out]}. ${x.defLoss} of yours fell, wall now ${Math.round(x.wall)} of 10. That was ${x.role==="main"?"the main attack":x.role==="feint"?"the feint":"a probe"}, with ${TYP[x.type].name}.${x.info.answer?" "+answerText(s,{info:x.info,type:x.type}):""}`}).join("<br>")}</div>`}
   ${learn.length?`<div class="card"><b>What the dark hid.</b> ${learn.join(" ")}</div>`:""}
   ${rv.length?`<div class="card"><b>Who was right?</b> The main assault fell on ${nm(res.plan.main)}.<br>${rv.map(r=>`${WHO[r.src].n.split(",")[0]} said ${nm(r.claim)}: <b>${r.ok?"right":"wrong"}</b>.`).join("<br>")}</div>`:""}
+  ${S.lastLive?`<div class="card"><b>Your shooting.</b> ${liveSummary(S.lastLive)}</div>`:""}
   ${baitLine?`<div class="card"><b>The bait.</b> ${baitLine}</div>`:""}
   <div class="card"><b>Renown earned tonight:</b> ${res.score||0}. Total ${S.score}. ${SG.assessment(S).length&&!S.src[S.mole].exposed?assessWords():""}</div>
   ${(res.upkeep||[]).map(u=>`<div class="card">${u}</div>`).join("")}
@@ -638,6 +684,7 @@ V.end=()=>{
   if(st.baitHits)lines.push("Your bait drew the enemy onto your prepared defences. Deception turned against the deceiver.");
   if((st.commits||0)>=1)lines.push("You held a reserve and threw it in at the decisive moment.");
   if((st.raids||0)>=1)lines.push("You struck at the enemy's supplies and weapons, not only his soldiers.");
+  if(S.live&&S.live.kills)lines.push(`Your own weapon stopped ${S.live.kills} attackers on the wall, ${S.live.total?Math.round(100*S.live.stopped/S.live.total):0} percent of everything sent against you. A commander who can also shoot is hard to break.`);
   if(st.perfect>=2)lines.push(`${word(st.perfect)} nights without a scratch on any sector.`);
   if(!e.win&&st.counters<2)lines.push("Next time, listen for the weapon and answer it: oil for rams and ladders, fire arrows for towers and boats, a counter-mine for sappers.");
   const msg={relief:"Horns! From the south road, the relief army rides into view, banners high. The enemy lines dissolve before it. Ilesanmi stands.",withdraw:"The war-tones fall silent. Across the plain the enemy camp is striking its tents. The Northern Confederacy is withdrawing, broken, before the relief army has even arrived. Ilesanmi stands.",sortie:"Your whole garrison pours out at the shaken enemy, and the Confederacy breaks and runs. You won the war with your own spears. Ilesanmi stands.",fall:"The wall is gone, and the enemy pours into Ilesanmi. The citadel has fallen.",starve:"The granaries are empty and the soldiers can no longer lift their spears. The council opens the gates. Ilesanmi surrenders.",mutiny:"The garrison will not fight on. Soldiers lay down their spears and open the gates. Ilesanmi is lost."}[e.kind];
@@ -681,7 +728,7 @@ addEventListener("pointerdown",()=>AU.init(),{once:true});
 Access.register({
  name:"siege",
  speak:t=>sayq([{t,v:0}]),
- busy:()=>!S||cur==="title"||cur==="assault"||cur==="decide"||cur==="end"||cur==="brief",
+ busy:()=>!S||cur==="title"||cur==="assault"||cur==="live"||cur==="decide"||cur==="end"||cur==="brief",
  compass(){
   if(!S)return null;const night=["night","battle","assault","decide"].includes(cur),h=S.heard;
   const nz=s=>night&&h&&h[s]?(h[s].lvl>.7?", enemy noise loud":h[s].lvl>.4?", enemy noise steady":", enemy noise faint")+(h[s].type?", sounds like "+TYP[h[s].type].name:""):"";

@@ -1,5 +1,29 @@
 # The Detective: the integrated edition
 
+## The Siege and the Night Watch are now ONE game (newest)
+
+Night Watch is no longer a separate game (menu option 7 is gone). It is now the **night fight inside the Siege of Ilesanmi** (menu option 4).
+
+**How it fits together.** By day you play the strategy: orders, scouting, the spy. At dusk you listen. When you give the order to begin the battle, the enemy's engines reach the wall (your oil, fire arrows, counter-mines, river boom and sallies work exactly as before, and an engine you destroyed does not appear). Then **you take the wall yourself** and shoot the attackers in real time. The attackers at each gate are built from the real plan: their type, their strength, and whether it is the main attack, a feint or a probe. The share of attackers you stop at each gate changes how that line holds (stop most of them and the line holds easily; let them through and it bends). Guns you mounted on the walls fire by themselves and help. If a line is still breaking, you still choose: commit the reserve, fall back, or hold.
+
+**The shooting keys** (your own keys can be set in Battle orders, option 7)
+
+| Key | Does |
+|---|---|
+| **Space** | Fire at the gate you are facing |
+| **Left arrow** / **Right arrow** | Turn West, North, River (a tone and pan tell you where you face; the end of the wall gives a dull thud) |
+| 1 2 3 | Face West, North, River directly |
+| Z X C | Face and fire at West, North, River in one press |
+| Up arrow / Down arrow or R | Fire / reload |
+| H | Where are they? |
+| P or Esc | Pause (the game also pauses if you leave the window) |
+| T | Assisted mode (slower enemies) |
+
+**Your weapon** (Battle orders, option 7): pistol (free), rifle, submachine gun, machine gun, sniper rifle, rocket launcher. Weapons are paid for once per game from your funds (or a free crate from a contract). Option 8 there switches the live fight off if you want the battle decided automatically. Option 9 switches the spoken gate callouts on or off.
+
+**Also new:** messengers with a bell run at your gates. Never shoot the bell: a saved messenger lifts morale, a shot one lowers it. Three new contracts reward shooting (fifteen or thirty-five attackers, or saving a messenger). The aftermath and the ending report how well you shot.
+
+
 ## Midnight at Ajo Hall: a different thief every time (newest)
 
 A new fourth case (menu option 6). The cash box of a savings club vanishes in a ninety-second blackout, and the thief is drawn at random from four suspects each run. The clues are generated to fit whoever it is, so the answer can never be memorised.

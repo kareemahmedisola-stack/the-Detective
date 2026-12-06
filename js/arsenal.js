@@ -78,7 +78,10 @@
       { id: 'raid', k: 'raid', n: 1, t: 'Launch one successful raid', r: { funds: 350 } },
       { id: 'bait', k: 'bait', n: 1, t: 'Feed the spy a false report', r: { crate: 'smg' } },
       { id: 'perfect', k: 'perfect', n: 1, t: 'Win one night perfectly', r: { crate: 'rpg' } },
-      { id: 'sortie', k: 'sally', n: 1, t: 'Make a sortie', r: { funds: 500 } }
+      { id: 'sortie', k: 'sally', n: 1, t: 'Make a sortie', r: { funds: 500 } },
+      { id: 'kill15', k: 'kill', n: 15, t: 'Shoot fifteen attackers on the wall yourself', r: { funds: 300 } },
+      { id: 'kill35', k: 'kill', n: 35, t: 'Shoot thirty-five attackers on the wall yourself', r: { funds: 600 } },
+      { id: 'friend', k: 'friend', n: 1, t: 'Let a messenger reach the wall alive', r: { crate: 'rifle' } }
     ],
     balogun: [
       { id: 'reassure', k: 'reassure', n: 2, t: 'Reassure two witnesses', r: { funds: 300 } },

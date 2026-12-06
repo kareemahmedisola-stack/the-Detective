@@ -22,7 +22,6 @@
     { "name": "The Balogun Case", "short_name": "Balogun", "url": "./index.html?g=balogun&source=shortcut", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Echo Detective", "short_name": "Echo", "url": "./index.html?g=echo&source=shortcut", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Midnight at Ajo Hall", "short_name": "Ajo Hall", "url": "./index.html?g=ajo&source=shortcut", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Night Watch", "short_name": "Night Watch", "url": "./index.html?g=watch&source=shortcut", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Siege of Ilesanmi", "short_name": "Siege", "url": "./index.html?g=siege&source=shortcut", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Full campaign", "short_name": "Campaign", "url": "./index.html?g=full&source=shortcut", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]
