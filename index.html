@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>The Detective - Awesome-Planet</title>
-<meta name="description" content="Detective cases and a war game you play by ear. Install it on your phone or computer and play offline.">
+<title>The Detective - by Awesome-Kam of the AwesomePlanet</title>
+<meta name="description" content="Three detective games you play by ear. Install it on your phone or computer and play offline.">
 <meta name="theme-color" content="#120e28">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -78,36 +78,30 @@ h1 small{-webkit-text-fill-color:var(--lamp)}
 .screen>:first-child{margin-top:auto}.screen>:last-child{margin-bottom:auto}
 .screen{padding-bottom:max(5.5rem,calc(env(safe-area-inset-bottom) + 5rem))}
 .tape{opacity:.3;z-index:0}.screen{z-index:1}
-/* ---- orderly menu: header, lettered sections, tidy card grid ---- */
-#menu{--mw:min(94vw,960px)}
-#menu .mhead{width:var(--mw);text-align:center;margin:0 auto .4rem}
-#menu .mhead h1{display:block;width:fit-content;max-width:100%;margin:0 auto}
-#menu #rec{max-width:none;margin:.7rem auto 0;padding:.5rem .9rem;border:1px solid #55477f;border-radius:999px;background:rgba(10,8,24,.75);font-size:.92rem;display:inline-block}
-#menu .grp{width:var(--mw);margin:1.1rem auto 0;padding:0;border:0;text-align:left}
-#menu .grp>h2{display:flex;align-items:center;gap:.6rem;margin:0 0 .6rem;padding-bottom:.35rem;border-bottom:2px solid #55477f;font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lamp)}
-#menu .grp>h2 em{margin-left:auto;font-style:normal;font-size:.75rem;letter-spacing:.06em;text-transform:none;color:var(--mut);font-weight:400}
-#menu .gn{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--lamp);color:#111;font-size:.8rem;letter-spacing:0}
-#menu .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:.7rem}
-#menu .cards.one{grid-template-columns:1fr}
-#menu .btn{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.3rem;width:100%;margin:0;height:100%}
-#menu .btn b{display:flex;align-items:center;gap:.55rem}
-#menu .btn .num{display:inline-grid;place-items:center;flex:none;width:1.7rem;height:1.7rem;border-radius:8px;background:var(--tape);color:#111;font-style:normal;font-size:1rem}
-#menu .btn:hover .num,#menu .btn:focus-visible .num{background:#111;color:var(--tape)}
+#menu .grp{width:min(92vw,520px);margin:1.1rem auto .1rem;padding:0;border:0;text-align:left}
+#menu .grp>h2{margin:0 0 .15rem;padding-bottom:.25rem;border-bottom:2px solid #55477f;font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lamp)}
+#menu .grp .btn{margin:.5rem 0}
+#menu .btn{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.2rem;width:100%}
 #menu .btn .tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#111;background:var(--lamp);border-radius:5px;padding:.05rem .45rem}
 #menu .btn .tag.new{background:#7be0a6}
 #menu .btn:hover .tag,#menu .btn:focus-visible .tag{background:#111;color:var(--tape)}
-#menu .btn.wide{border-color:var(--tape);background:linear-gradient(135deg,#2a1d4d,#1d1538 60%)}
-#menu .btn strong{color:var(--ink)}
-#menu .btn:hover strong,#menu .btn:focus-visible strong{color:#111}
-#menu .btn kbd{color:var(--ink)}
-#menu .btn:hover kbd,#menu .btn:focus-visible kbd{color:#111;background:#fff3;border-color:#111}
-#menu .row{margin:0;justify-content:flex-start}
-#menu #offl,#menu #iosHint{margin:.6rem 0 0}
-#menu details.whatsnew{max-width:none;margin:1.1rem auto 0;text-align:left}
-#menu details ul{margin:.6rem 0;padding-left:1.2rem;line-height:1.5}
-body:has(#menu:not([hidden])) .tape{display:none}
-@media(max-width:560px){#menu .grp>h2 em{display:none}}
+#menu .btn .k{margin-left:auto;font-size:.8rem;color:var(--mut)}
+#menu .row{width:min(92vw,520px);margin:.4rem auto 0}
+#menu .row .sm{flex:1 1 12rem}
+#menu #rec{margin:.9rem auto .2rem;width:min(92vw,520px);padding:.6rem .8rem;border:1px solid #55477f;border-radius:10px;background:rgba(10,8,24,.75)}
 
+
+/* ---- welcome page and game icons ---- */
+.welcome{margin:.2rem 0 0;font-size:clamp(1.2rem,4vw,1.8rem);letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+#splash h1 small{font-size:.24em;letter-spacing:.16em;line-height:1.5}
+#menu{align-items:center}
+#menu .grp{width:min(96vw,1000px)}
+#menu .grp .gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.8rem;margin-top:.6rem}
+#menu .grp .gl .btn{margin:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.35rem;padding:1rem .9rem 1.1rem;height:100%}
+#menu .btn .ico{display:flex;align-items:center;justify-content:center;width:5.2rem;height:5.2rem;font-size:3rem;font-style:normal;line-height:1;border-radius:22px;background:linear-gradient(145deg,#3b4cc0,#241a45);border:2px solid var(--tape);box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 18px rgba(255,212,0,.25)}
+#menu .btn:hover .ico,#menu .btn:focus-visible .ico{background:#111;border-color:#111}
+#menu .btn .k{margin:0}
+#menu .gl>.btn:only-child{max-width:480px;width:100%;margin:0 auto}
 </style>
 </head>
 <body>
@@ -119,59 +113,60 @@ body:has(#menu:not([hidden])) .tape{display:none}
 <!-- 1. Splash: one tap so the browser lets the intro sound play -->
 <section id="splash" class="screen" aria-label="Welcome">
   <div class="logo" aria-hidden="true">🕵🏾</div>
-  <h1>The Detective<small>AWESOME-PLANET</small></h1>
-  <p class="mut">Three cases. One siege, with the Night Watch on the wall. One campaign. Put on your headphones.</p>
-  <button id="enter" class="btn big" type="button">Press Enter or tap to begin</button>
+  <p class="welcome">Welcome to</p>
+  <h1>The Detective<small>BY AWESOME-KAM OF THE AWESOMEPLANET</small></h1>
+  <p class="mut">Detective cases, a war siege and a full campaign, all played by ear. Put on your headphones.</p>
+  <button id="enter" class="btn big" type="button">See the games (press Enter or tap)</button>
 </section>
 
 <!-- 2. Menu -->
 <main id="menu" class="screen" hidden aria-label="Main menu">
-  <header class="mhead">
-    <h1 id="mh" tabindex="-1">The Detective<small>CHOOSE YOUR MISSION</small></h1>
-    <p id="rec" class="mut" aria-live="polite"></p>
-  </header>
+  <h1 id="mh" tabindex="-1">The Detective<small>CHOOSE YOUR GAME</small></h1>
 
-  <section class="grp" aria-labelledby="g1"><h2 id="g1"><span class="gn">A</span>Detective cases <em>one at a time</em></h2>
-    <div class="cards">
-      <button class="btn" data-g="balogun" type="button"><span class="tag">Detective case</span><b><i class="num">1</i>The Balogun Case</b><span>Walk the market, echo the drums, defend Tunde with the Constitution.</span></button>
-      <button class="btn" data-g="echo" type="button"><span class="tag">Detective case</span><b><i class="num">2</i>Echo Detective: The Missing Ledger</b><span>A listening mystery on Lagos Island. Question, catch the liars, name the mastermind.</span></button>
-      <button class="btn" data-g="ajo" type="button"><span class="tag new">New · different every time</span><b><i class="num">3</i>Midnight at Ajo Hall</b><span>A fresh whodunit every run. The thief is drawn at random from four suspects, and a case navigator guides you.</span></button>
-    </div>
+  <section class="grp" aria-labelledby="g1"><h2 id="g1">Detective cases (one at a time)</h2>
+<div class="gl">
+    <button class="btn" data-g="balogun" type="button"><i class="ico" aria-hidden="true">⚖️</i><span class="tag">Detective case</span><b>1. The Balogun Case</b><span>Walk the market, win clues by answering questions from the Nigerian Constitution and the United Nations, then defend Tunde in court.</span></button>
+    <button class="btn" data-g="echo" type="button"><i class="ico" aria-hidden="true">🎧</i><span class="tag">Detective case</span><b>2. Echo Detective: The Missing Ledger</b><span>A listening mystery on Lagos Island. Question, catch the liars, name the mastermind.</span></button>
+    <button class="btn" data-g="ajo" type="button"><i class="ico" aria-hidden="true">🕯️</i><span class="tag new">New · different every time</span><b>6. Midnight at Ajo Hall</b><span>A fresh whodunit every time. The thief is drawn at random from four suspects, a case navigator guides you, and the odds change with your choices.</span></button>
+  </div>
   </section>
 
-  <section class="grp" aria-labelledby="g2"><h2 id="g2"><span class="gn">B</span>War strategy <em>with the Night Watch inside</em></h2>
-    <div class="cards one">
-      <button class="btn wide" data-g="siege" type="button"><span class="tag">Strategy + live fight</span><b><i class="num">4</i>Siege of Ilesanmi</b><span>One war, played in three beats. <strong>By day</strong> you give orders, scout and hunt the spy. <strong>At dusk</strong> you listen for rams, towers, sappers and boats. <strong>At night</strong> the Night Watch begins and you take the wall yourself: <kbd>Space</kbd> fires, <kbd>←</kbd> <kbd>→</kbd> turn between the gates.</span></button>
-    </div>
+  <section class="grp" aria-labelledby="g2"><h2 id="g2">War and action</h2>
+<div class="gl">
+    <button class="btn" data-g="siege" type="button"><i class="ico" aria-hidden="true">🏰</i><span class="tag">Strategy game</span><b>4. Siege of Ilesanmi</b><span>A war strategy game you play by ear. Listen for rams, towers and sappers, answer each one, hunt the spy, then take the wall yourself in the live night fight: Space fires, Left and Right arrows turn between the gates.</span></button>
+  </div>
   </section>
 
-  <section class="grp" aria-labelledby="g3"><h2 id="g3"><span class="gn">C</span>Campaigns <em>several missions in a row</em></h2>
-    <div class="cards">
-      <button class="btn" data-g="both" type="button"><span class="tag">2 missions</span><b><i class="num">5</i>Play both cases</b><span>Solve Balogun first, then continue straight into the Ledger case.</span></button>
-      <button class="btn" data-g="full" type="button"><span class="tag">3 missions</span><b><i class="num">6</i>Full campaign</b><span>The whole story in order: Balogun, then the Ledger, then the Siege of Ilesanmi. Your results are kept in a record.</span></button>
-    </div>
+  <section class="grp" aria-labelledby="g3"><h2 id="g3">Campaigns (several missions in a row)</h2>
+<div class="gl">
+    <button class="btn" data-g="both" type="button"><i class="ico" aria-hidden="true">🔗</i><span class="tag">2 missions</span><b>3. Play both cases</b><span>Solve Balogun first, then continue straight into the Ledger case.</span></button>
+    <button class="btn" data-g="full" type="button"><i class="ico" aria-hidden="true">🏆</i><span class="tag">3 missions</span><b>5. Full campaign</b><span>The whole story in order: the Balogun Case, then the Ledger case, then the Siege of Ilesanmi. Your results are kept in a record.</span></button>
+  </div>
   </section>
 
-  <section class="grp" aria-labelledby="g4"><h2 id="g4"><span class="gn">D</span>Settings</h2>
+  <p id="rec" class="mut" aria-live="polite"></p>
+
+  <section class="grp" aria-labelledby="g4"><h2 id="g4">Settings</h2>
     <div class="row">
       <button id="mute" class="sm" type="button" aria-pressed="false">🔊 Sound: on (M)</button>
       <button id="install" class="sm" type="button" hidden>⬇ Install the app</button>
     </div>
-    <p id="offl" aria-live="polite" hidden>✓ Saved on this device. It plays offline.</p>
-    <div id="iosHint" hidden><b>Install on iPhone or iPad:</b> tap the Share button in Safari, then <b>Add to Home Screen</b>.</div>
   </section>
-
-  <details class="grp whatsnew">
+  <p id="offl" aria-live="polite" hidden>✓ Saved on this device. It plays offline.</p>
+  <div id="iosHint" hidden><b>Install on iPhone or iPad:</b> tap the Share button in Safari, then <b>Add to Home Screen</b>.</div>
+  <details>
     <summary>What's new in this edition</summary>
     <ul>
-      <li><b>The Night Watch is now part of the Siege.</b> There is one war game, not two. Each night, once the engines reach the wall, you shoot the attackers yourself and the share you stop decides how each line holds.</li>
-      <li><b>Midnight at Ajo Hall.</b> A whodunit where the thief is drawn at random, so it is different every time. Press <kbd>3</kbd>.</li>
-      <li><b>Endings that vary.</b> The same case can end several ways, and about one game in three ends on a twist. Your funds carry into the Siege armoury.</li>
+      <li><b>New: Night Watch.</b> A real time shooting game by ear: enemies march at three gates, and you aim at each sound and fire. Gunshots, reloads and impacts are all live. Press <kbd>7</kbd>.</li>
+      <li><b>New: Midnight at Ajo Hall.</b> A whodunit where the thief is drawn at random, so it is different every time. Press <kbd>6</kbd>.</li>
+      <li><b>New: endings that vary.</b> The same case can end several ways, and about one game in three ends on a twist. Your funds carry into the Siege armoury.</li>
       <li><b>Accessibility everywhere.</b> In every game press <kbd>Q</kbd> for an audio compass, <kbd>W</kbd> for where you are, <kbd>G</kbd> for your goal, <kbd>Y</kbd> for a recap, <kbd>E</kbd> for the evidence board, <kbd>K</kbd> for high contrast, <kbd>F</kbd> for partner mode and <kbd>?</kbd> for help.</li>
-      <li><b>One campaign.</b> Press <kbd>6</kbd> to play all three missions in order, with story between them and a record of your results.</li>
+      <li><b>One campaign.</b> Press 5 to play all three missions in order, with story between them and a record of your results.</li>
+      <li><b>Siege of Ilesanmi</b> is a deep strategy game: rams, towers, sappers and boats, each with its own sound and its own counter, and a spy who is different every game.</li>
       <li>Lagos Radio, a map with travel between places, and Heat with police checkpoints in the detective cases.</li>
+      <li>Accuse <b>the Chief</b> and he slaps you. Name the real culprit and they run into Lagos traffic.</li>
     </ul>
-    <p class="mut">Keys on this page: <kbd>1</kbd> to <kbd>6</kbd> start a mission, <kbd>M</kbd> sound. Inside a game, press <kbd>Alt</kbd>+<kbd>M</kbd> or use the Menu button to come back here.</p>
+    <p class="mut">Inside a case, press <kbd>Alt</kbd>+<kbd>M</kbd> or use the Menu button to come back here.</p>
   </details>
 </main>
 
@@ -330,10 +325,10 @@ body:has(#menu:not([hidden])) .tape{display:none}
     if (!$('#menu').hidden) {
       if (e.key === '1') launch('balogun', false);
       else if (e.key === '2') launch('echo', false);
-      else if (e.key === '3') launch('ajo', false);
+      else if (e.key === '3') chain('both');
+      else if (e.key === '5') chain('full');
       else if (e.key === '4') launch('siege', false);
-      else if (e.key === '5') chain('both');
-      else if (e.key === '6') chain('full');
+      else if (e.key === '6') launch('ajo', false);
       else if (e.key === 'm' || e.key === 'M') toggleMute();
     }
   });
@@ -343,11 +338,11 @@ body:has(#menu:not([hidden])) .tape{display:none}
     /* while a game is open in the frame, the menu must stay silent: keys typed in the game never reach this page, so its idle timer would otherwise nag */
     busy: function () { return !$('#stage').hidden; },
     summary: function () {
-      if (!$('#splash').hidden) return 'Welcome to The Detective. Press Enter to begin.';
+      if (!$('#splash').hidden) return 'Welcome to The Detective, by Awesome-Kam of the AwesomePlanet. Press Enter to see the games.';
       if (!$('#inter').hidden) return $('#ih').textContent + '. ' + $('#it').textContent;
-      return 'Main menu. Detective cases: 1, The Balogun Case. 2, Echo Detective. 3, Midnight at Ajo Hall, new. War strategy: 4, Siege of Ilesanmi, which includes the live Night Watch fight on the wall. Campaigns: 5, both cases. 6, the full campaign. ' + recText();
+      return 'Main menu. Detective cases: 1, The Balogun Case. 2, Echo Detective. 6, Midnight at Ajo Hall, new. War and action: 7, Night Watch, a real time shooting game. 4, Siege of Ilesanmi. Campaigns: 3, both cases. 5, the full campaign. ' + recText();
     },
-    goal: function () { return 'Choose a mission. For a quick game that is different every time, choose 3. For the whole story in order, choose 6, the full campaign. For a gentle start, choose 2.'; }
+    goal: function () { return 'Choose a mission. For a quick game that is different every time, choose 6. For the whole story in order, choose 5, the full campaign. For a gentle start, choose 2.'; }
   });
   /* ---- deep links: index.html?g=balogun|echo|siege|both|full (also the app-icon shortcuts) ---- */
   var wantGame = null;

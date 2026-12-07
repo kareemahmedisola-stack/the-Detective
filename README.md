@@ -1,8 +1,16 @@
 # The Detective: the integrated edition
 
-## The Siege and the Night Watch are now ONE game (newest)
+## The Balogun Case: law questions instead of drums (newest)
 
-Night Watch is no longer a separate game (there is no menu key 7). It is the **Night Watch phase** of the Siege. It is now the **night fight inside the Siege of Ilesanmi** (menu key 4).
+The tone-echo drum game is gone from the Balogun Case. At each of the four stalls the witness will talk only if you know the law:
+1. **A Nigerian Constitution question** (Sections 35, 37, 36(5), 41). A right answer wins 2 hours, a wrong one costs 3, and the clue is yours either way.
+2. **A United Nations question** (ICCPR Article 9, UDHR Articles 12, 11(1), 13(1)). Right wins 1 hour, wrong costs 2. Answer both correctly and the witness rewards you with 2 hours.
+
+At the dawn hearing the magistrate now asks **four questions**, two from the Nigerian Constitution (Sections 1(3), 34, 36(6)(c), 36(11), 39, 42, 44, 46) and two from the UN (UDHR Articles 5, 7, 10, 17, 19, CAT Article 15, ICCPR Article 14(3)(g), the Basic Principles on the Role of Lawyers). They are drawn at random, so every game is different. The court has a **fourth objection** about a confession taken after beatings (Section 34, the Evidence Act and CAT Article 15). Every law you meet goes into the **law casebook** (key C), 24 laws in all.
+
+## The Siege and the Night Watch are now ONE game
+
+Night Watch is no longer a separate game (menu option 7 is gone). It is now the **night fight inside the Siege of Ilesanmi** (menu option 4).
 
 **How it fits together.** By day you play the strategy: orders, scouting, the spy. At dusk you listen. When you give the order to begin the battle, the enemy's engines reach the wall (your oil, fire arrows, counter-mines, river boom and sallies work exactly as before, and an engine you destroyed does not appear). Then **you take the wall yourself** and shoot the attackers in real time. The attackers at each gate are built from the real plan: their type, their strength, and whether it is the main attack, a feint or a probe. The share of attackers you stop at each gate changes how that line holds (stop most of them and the line holds easily; let them through and it bends). Guns you mounted on the walls fire by themselves and help. If a line is still breaking, you still choose: commit the reserve, fall back, or hold.
 
@@ -26,7 +34,7 @@ Night Watch is no longer a separate game (there is no menu key 7). It is the **N
 
 ## Midnight at Ajo Hall: a different thief every time (newest)
 
-A new fourth case (menu key 3). The cash box of a savings club vanishes in a ninety-second blackout, and the thief is drawn at random from four suspects each run. The clues are generated to fit whoever it is, so the answer can never be memorised.
+A new fourth case (menu option 6). The cash box of a savings club vanishes in a ninety-second blackout, and the thief is drawn at random from four suspects each run. The clues are generated to fit whoever it is, so the answer can never be memorised.
 
 - **Deduction, not luck.** The thief had a motive, the means and the opportunity. Evidence that disproves any one of the three clears a suspect completely. Innocents may hide petty secrets, so a lie is not proof of guilt. The culprit lies about everything.
 - **Chess-like tempo.** Twelve hours until dawn. Every search or question costs an hour. At hours 4 and 8 the thief burns a piece of proof, and at hour 6 a note arrives that may be a friend or a trap.
@@ -66,14 +74,12 @@ One package, one menu, three games, one campaign, built to be played by ear and 
 
 | Key | Mission |
 |---|---|
-| 1 | The Balogun Case: walk the market, echo the drums, defend Tunde with the Constitution |
+| 1 | The Balogun Case: walk the market, answer Nigerian Constitution and United Nations questions, defend Tunde in court |
 | 2 | Echo Detective: The Missing Ledger: a listening mystery with tells, nerve, a radio, a map and police checkpoints |
-| 3 | Midnight at Ajo Hall: a different thief every time |
-| 4 | Siege of Ilesanmi: war strategy with fog of war and a double agent, ending each day in the live Night Watch fight on the wall |
-| 5 | Both detective cases, back to back |
-| 6 | **The full campaign**: Balogun, then the Ledger, then the Siege, with story between the missions and a saved record of your results |
+| 3 | Both detective cases, back to back |
+| 4 | Siege of Ilesanmi: a war strategy game with fog of war, a double agent and timed decisions |
+| 5 | **The full campaign**: Balogun, then the Ledger, then the Siege, with story between the missions and a saved record of your results |
 
-The menu is laid out in four lettered sections (A Detective cases, B War strategy, C Campaigns, D Settings) with the keys in the same order as the screen.
 
 ## Install it, and what is new (this update)
 
@@ -229,3 +235,19 @@ Played with a built-in voice or your own screen reader (choose on the title scre
 - Midnight at Ajo Hall: numbered choice buttons, Back separated from the choices, a Game controls group (navigator hint, repeat, main menu), and Play again / Main menu buttons at the end. J and Escape now work.
 - Siege of Ilesanmi: positioning and battle-order screens are grouped under headings (ready-made plans, build your own, reset, confirm).
 - Service worker is now `detective-v11`, so installed copies pick up the new files.
+
+## Night Watch (new, real time)
+
+Press **7** on the menu. Enemies march at the West, North and River gates, and you hear each one panned left, centre or right. A runner pitters fast, a raider thuds, an armoured brute clanks, a sapper hums and rises in pitch, and a messenger rings a bell (do not shoot it: a messenger who reaches the wall repairs it). Everything runs live, with no waiting for turns.
+
+| Key | Action |
+|---|---|
+| Left / Right or A / D | Aim at the next gate |
+| 1, 2, 3 | Aim at West, North, River |
+| Space (or Up) | Fire at the aimed gate (hold for automatic weapons) |
+| Z, X, C | Aim and fire at West, North, River in one press |
+| R | Reload (firing on an empty magazine reloads for you) |
+| H | Hear where the enemies are |
+| P / T / Esc | Pause / assisted mode / main menu |
+
+Weapons: pistol (free), rifle, submachine gun and machine gun, bought with your funds when a night begins. Gunshots, reloads, hits, misses (a ricochet), breaches and a heartbeat when the wall is nearly gone are all synthesised live. Assisted mode (default) slows enemies and adds spoken gate callouts, which can be switched off for sound only. Touch players get big labelled buttons for every action. Funds earned carry into the Siege armoury, and Night Watch has its own contracts.
