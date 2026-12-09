@@ -1,5 +1,19 @@
 # The Detective: the integrated edition
 
+## Offline Piper voices (newest)
+
+Every game now speaks with **Piper**, a neural voice engine that runs inside the page, so speech works with no internet and no Microsoft or Google voices. Nothing in the games had to change: `js/piper.js` replaces the browser's speech calls. If Piper is missing or fails, the games fall back to the browser voices as before. Hausa, Yoruba and Igbo lines always use the browser.
+
+**One-time setup (needs internet and Node 18+):**
+1. In this folder run `node tools/get-piper.js` (4 voices, about 250 MB; `--all` adds two more, `--list` shows names).
+2. Start the game with `node serve.js --open` (or double-click `Start-Detective.bat` on Windows). Piper cannot run from a double-clicked `index.html` because browsers block file loading from `file://`.
+3. Open `http://localhost:8080/piper-test.html`. It should say "Piper status: ready". Press the Download button there to cache every voice for offline use.
+
+**If you host the game online** (Vercel, GitHub Pages): upload the `piper/` folder with the rest. Each voice is saved in the browser the first time it is used, or all at once from `piper-test.html`; after that the installed app works offline.
+
+Switches: add `?piper=off` to the address to use browser voices only, `?piper=on` to turn Piper back on, `?native=1` to list browser voices beside the Piper ones.
+
+
 ## The Balogun Case: law questions instead of drums (newest)
 
 The tone-echo drum game is gone from the Balogun Case. At each of the four stalls the witness will talk only if you know the law:

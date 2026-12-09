@@ -1,0 +1,4 @@
+{
+  "note": "Placeholder. Run  node tools/get-piper.js  to download the voices and the runtime; it rewrites this file with the voices it installed.",
+  "voices": []
+}
