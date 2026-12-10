@@ -352,8 +352,8 @@ h1 small{-webkit-text-fill-color:var(--lamp)}
   var enterBtn = $('#enter');
   if (wantGame) enterBtn.textContent = 'Tap to start: ' + (GAMES[wantGame] ? GAMES[wantGame].title : wantGame === 'both' ? 'both cases' : 'the full campaign');
   var _enter = enterBtn.onclick;
-  enterBtn.onclick = function () {
-    _enter();
+enterBtn.onclick = function () {
+~    _enter();
     if (wantGame) { var g = wantGame; wantGame = null; if (GAMES[g]) launch(g, false); else chain(g); }
   };
 
